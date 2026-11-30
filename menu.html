@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Cat Chef</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+  <!-- 메인 페이지와 같은 공통 헤더와 푸터를 사용해요. -->
+  <div class="menu-page-content">
+  <header class="header wrap">
+    <a class="brand" href="index.html"><img src="assets/cat-chef-icon.png" alt="">CAT CHEF</a>
+    <nav aria-label="주 메뉴">
+      <a href="#menu-list" aria-current="page">Menu</a>
+      <a href="recipe.html">Cook</a>
+      <details class="navigation">
+        <summary aria-label="빠른 메뉴">☰</summary>
+        <div><a href="#menu-list">메뉴 둘러보기</a><a href="recipe.html">요리 소개</a></div>
+      </details>
+    </nav>
+  </header>
+    <!-- 메뉴 버튼을 누르면 주소의 해시가 바뀌어 해당 상세 모달이 나타나요. -->
+    <main class="dish-list wrap" id="menu-list" aria-label="연어 메뉴">
+      <ul class="dish-grid">
+        <li id="card-steak">
+          <a class="dish-card" href="#dish-steak" aria-haspopup="dialog">
+            <h2>연어 스테이크</h2>
+            <img src="assets/menu-food/01-steak.png" alt="">
+            <span class="dish-price">11000원</span>
+          </a>
+        </li>
+        <li id="card-salad">
+          <a class="dish-card" href="#dish-salad" aria-haspopup="dialog">
+            <h2>연어 샐러드</h2>
+            <img src="assets/menu-food/02-salad.png" alt="">
+            <span class="dish-price">9000원</span>
+          </a>
+        </li>
+        <li id="card-sushi">
+          <a class="dish-card" href="#dish-sushi" aria-haspopup="dialog">
+            <h2>연어 초밥</h2>
+            <img src="assets/menu-food/03-sushi.png" alt="">
+            <span class="dish-price">4400원</span>
+          </a>
+        </li>
+        <li id="card-pasta">
+          <a class="dish-card" href="#dish-pasta" aria-haspopup="dialog">
+            <h2>연어 파스타</h2>
+            <img src="assets/menu-food/04-pasta.png" alt="">
+            <span class="dish-price">9000원</span>
+          </a>
+        </li>
+        <li id="card-rice-bowl">
+          <a class="dish-card" href="#dish-rice-bowl" aria-haspopup="dialog">
+            <h2>연어 덮밥</h2>
+            <img src="assets/menu-food/05-rice-bowl.png" alt="">
+            <span class="dish-price">8000원</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+  <footer class="footer">
+    <div class="footer-content wrap">
+      <div class="footer-about">
+        <a class="brand" href="index.html"><img src="assets/cat-chef-icon.png" alt="">CAT CHEF</a>
+        <p>안녕하세요 저희 웹사이트를 소개하자면 그냥 아무거나 하고싶은거 만드는 웹사이트입니다소개하려고하는데 뭐라고 해야할지 모르겠어요 그냥 재미로 만든거라 그래도 소개글에 3줄은 채우고싶은데 아 채웠다</p>
+        <small>© Cat Chef. All rights reserved.</small>
+      </div>
+      <div class="footer-columns">
+        <div>
+          <h2>CHAPTERS</h2>
+          <nav aria-label="하단 메뉴"><a href="#menu-list">MENU</a><a href="recipe.html">COOK</a></nav>
+        </div>
+        <div>
+          <h2>CONTACT</h2>
+          <ul class="footer-contact">
+            <li><strong>Instagram:</strong> <span>yunseogjin113</span></li>
+            <li><strong>Phone Number:</strong> <span>010-2902-5171</span></li>
+            <li><strong>E-mail:</strong> <span>ilis-0123@naver.com</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- 모달은 흐려지는 페이지 바깥에 두어 그림과 설명을 또렷하게 보여줘요. -->
+  <section class="dish-modal" id="dish-steak" role="dialog" aria-labelledby="title-steak" tabindex="-1">
+    <a class="dish-backdrop" href="#card-steak" aria-label="상세 설명 닫기" tabindex="-1"></a>
+    <div class="dish-panel">
+      <header class="dish-panel-header">
+        <h2 id="title-steak">연어 스테이크</h2>
+        <a class="dish-close" href="#card-steak" aria-label="상세 설명 닫기"><span aria-hidden="true">×</span></a>
+      </header>
+      <img src="assets/menu-food/01-steak.png" alt="연어 스테이크">
+      <p><strong>연어 스테이크</strong>는 두툼하게 썬 연어를 팬이나 그릴에 구워 겉은 바삭하고 속은 촉촉하게 즐기는 생선요리입니다.</p>
+    </div>
+  </section>
+  <section class="dish-modal" id="dish-salad" role="dialog" aria-labelledby="title-salad" tabindex="-1">
+    <a class="dish-backdrop" href="#card-salad" aria-label="상세 설명 닫기" tabindex="-1"></a>
+    <div class="dish-panel">
+      <header class="dish-panel-header">
+        <h2 id="title-salad">연어 샐러드</h2>
+        <a class="dish-close" href="#card-salad" aria-label="상세 설명 닫기"><span aria-hidden="true">×</span></a>
+      </header>
+      <img src="assets/menu-food/02-salad.png" alt="연어 샐러드">
+      <p><strong>연어 샐러드</strong>는 신선한 생연어나 훈제연어, 구운 연어에 각종 채소와 드레싱을 곁들인 요리입니다</p>
+    </div>
+  </section>
+  <section class="dish-modal" id="dish-sushi" role="dialog" aria-labelledby="title-sushi" tabindex="-1">
+    <a class="dish-backdrop" href="#card-sushi" aria-label="상세 설명 닫기" tabindex="-1"></a>
+    <div class="dish-panel">
+      <header class="dish-panel-header">
+        <h2 id="title-sushi">연어 초밥</h2>
+        <a class="dish-close" href="#card-sushi" aria-label="상세 설명 닫기"><span aria-hidden="true">×</span></a>
+      </header>
+      <img src="assets/menu-food/03-sushi.png" alt="연어 초밥">
+      <p><strong>연어 초밥</strong>은 식초로 간을 한 초밥용 밥(샤리) 위에 연어 살을 얹어 만든 니기리즈시입니다.</p>
+    </div>
+  </section>
+  <section class="dish-modal" id="dish-pasta" role="dialog" aria-labelledby="title-pasta" tabindex="-1">
+    <a class="dish-backdrop" href="#card-pasta" aria-label="상세 설명 닫기" tabindex="-1"></a>
+    <div class="dish-panel">
+      <header class="dish-panel-header">
+        <h2 id="title-pasta">연어 파스타</h2>
+        <a class="dish-close" href="#card-pasta" aria-label="상세 설명 닫기"><span aria-hidden="true">×</span></a>
+      </header>
+      <img src="assets/menu-food/04-pasta.png" alt="연어 파스타">
+      <p><strong>연어 파스타</strong>는 부드럽고 고소한 연어와 파스타 면을 조합한 요리로, 사용하는 연어의 형태와 소스에 따라 다양한 맛과 식감을 냅니다</p>
+    </div>
+  </section>
+  <section class="dish-modal" id="dish-rice-bowl" role="dialog" aria-labelledby="title-rice-bowl" tabindex="-1">
+    <a class="dish-backdrop" href="#card-rice-bowl" aria-label="상세 설명 닫기" tabindex="-1"></a>
+    <div class="dish-panel">
+      <header class="dish-panel-header">
+        <h2 id="title-rice-bowl">연어 덮밥</h2>
+        <a class="dish-close" href="#card-rice-bowl" aria-label="상세 설명 닫기"><span aria-hidden="true">×</span></a>
+      </header>
+      <img src="assets/menu-food/05-rice-bowl.png" alt="연어 덮밥">
+      <p><strong>연어 덮밥</strong>은 밥 위에 생연어 회나 구운 연어를 올리고, 간장 베이스 소스나 고명을 곁들여 먹는 일본식 덮밥 요리입니다</p>
+    </div>
+  </section>
+</body>
+</html>

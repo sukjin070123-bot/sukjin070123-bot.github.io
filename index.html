@@ -1,258 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSS Multi-Filter Gallery (4x3)</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Chef | 고양이 셰프의 주방</title>
   <link rel="stylesheet" href="style.css">
 </head>
+<body class="home-page">
+  <!-- 히어로 위에 로고와 페이지 안에서 이동하는 링크를 배치해요. -->
+  <header class="header wrap">
+    <a class="brand" href="#home"><img src="assets/cat-chef-icon.png" alt="">CAT CHEF</a>
+    <nav aria-label="주 메뉴">
+      <a href="menu.html">Menu</a>
+      <a href="recipe.html">Cook</a>
+      <details class="navigation">
+        <summary aria-label="빠른 메뉴">☰</summary>
+        <div><a href="menu.html">메뉴 둘러보기</a><a href="recipe.html">요리 소개</a></div>
+      </details>
+    </nav>
+  </header>
 
-<body>
+  <main id="home">
+    <!-- 배경 그림 위에 제목과 버튼을 실제 HTML 텍스트로 배치해요. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content wrap">
+        <h1 id="hero-title">Hello I’m the cat can cook Salmon!</h1>
+        <div>
+          <!-- 피그마 데스크톱 시안의 소개 문구를 세 줄로 배치해요. -->
+          <p class="hero-intro"><span>이 웹사이트는 심심해서 만든건데 재미있게 봤으면 좋겠어요</span>
+            <span>고양이 셰프 고먐미씨에게 요리를 시키면 맛있는 연어요리가</span>
+            <span>나와요!</span></p>
+          <div class="hero-links">
+            <a class="pill" href="menu.html">Show Menu <span aria-hidden="true">↘</span></a>
+            <a class="pill" href="recipe.html">Let’s Cook <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <div class="container">
-    <header class="header">
-      <span class="badge">Pure CSS Multi-Filter</span>
-      <h1>포토 갤러리 (복수 선택 가능)</h1>
-      <p class="subtitle">자바스크립트 없이 HTML 체크박스(`type="checkbox"`)와 CSS 선택자만으로 여러 필터를 동시 적용할 수 있습니다.</p>
-    </header>
+    <!-- 여섯 동작을 두 바퀴씩 묶어요. 같은 길이의 묶음 두 개가 화면을 빈틈없이 지나가요. -->
+    <section class="swipe" aria-label="달리는 검은 고양이 그림">
+      <div class="swipe-track" aria-hidden="true">
+        <div class="swipe-group">
+          <img src="assets/run-01.png" alt="" width="414" height="650">
+          <img src="assets/run-02.png" alt="" width="414" height="650">
+          <img src="assets/run-03.png" alt="" width="414" height="650">
+          <img src="assets/run-04.png" alt="" width="414" height="650">
+          <img src="assets/run-05.png" alt="" width="414" height="650">
+          <img src="assets/run-06.png" alt="" width="414" height="650">
+          <img src="assets/run-01.png" alt="" width="414" height="650">
+          <img src="assets/run-02.png" alt="" width="414" height="650">
+          <img src="assets/run-03.png" alt="" width="414" height="650">
+          <img src="assets/run-04.png" alt="" width="414" height="650">
+          <img src="assets/run-05.png" alt="" width="414" height="650">
+          <img src="assets/run-06.png" alt="" width="414" height="650">
+        </div>
+        <div class="swipe-group">
+          <img src="assets/run-01.png" alt="" width="414" height="650">
+          <img src="assets/run-02.png" alt="" width="414" height="650">
+          <img src="assets/run-03.png" alt="" width="414" height="650">
+          <img src="assets/run-04.png" alt="" width="414" height="650">
+          <img src="assets/run-05.png" alt="" width="414" height="650">
+          <img src="assets/run-06.png" alt="" width="414" height="650">
+          <img src="assets/run-01.png" alt="" width="414" height="650">
+          <img src="assets/run-02.png" alt="" width="414" height="650">
+          <img src="assets/run-03.png" alt="" width="414" height="650">
+          <img src="assets/run-04.png" alt="" width="414" height="650">
+          <img src="assets/run-05.png" alt="" width="414" height="650">
+          <img src="assets/run-06.png" alt="" width="414" height="650">
+        </div>
+      </div>
+    </section>
 
-    <!-- 폼 태그를 활용해 순수 HTML만으로 필터 리셋(초기화) 버튼 지원 -->
-    <form class="gallery-form">
-      <!-- 숨김 체크박스 (다중 선택 상태 제어) -->
-      <input type="checkbox" name="filter" id="filter-nature" class="filter-check">
-      <input type="checkbox" name="filter" id="filter-architecture" class="filter-check">
-      <input type="checkbox" name="filter" id="filter-animals" class="filter-check">
-      <input type="checkbox" name="filter" id="filter-travel" class="filter-check">
-
-      <!-- 필터 버튼 (label과 연결하여 토글 선택) -->
-      <nav class="filter-bar" aria-label="갤러리 카테고리 필터">
-        <label for="filter-nature" class="filter-btn">
-          <span class="check-box">✓</span>
-          자연 (Nature)
-        </label>
-        <label for="filter-architecture" class="filter-btn">
-          <span class="check-box">✓</span>
-          건축 (Architecture)
-        </label>
-        <label for="filter-animals" class="filter-btn">
-          <span class="check-box">✓</span>
-          동물 (Animals)
-        </label>
-        <label for="filter-travel" class="filter-btn">
-          <span class="check-box">✓</span>
-          여행 (Travel)
-        </label>
-
-        <!-- 순수 HTML Reset 버튼 (JS 없이 모든 체크박스 일괄 해제) -->
-        <button type="reset" class="reset-btn" title="선택한 필터 모두 해제">
-          <svg class="reset-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
-          전체 초기화
-        </button>
-      </nav>
-
-      <p class="filter-hint">
-        💡 원하는 카테고리를 <strong>2개, 3개 이상 클릭하여 동시에 조합</strong>해보세요. (아무것도 선택하지 않으면 전체가 표시됩니다)
-      </p>
-
-      <!-- 4x3 갤러리 그리드 (총 12개 아이템) -->
-      <main class="gallery-grid">
-        <!-- 1. 자연 -->
-        <article class="gallery-item nature">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="안개 낀 호수와 산맥">
-              <span class="tag">자연</span>
-            </div>
-            <div class="card-info">
-              <h3>고요한 호수의 아침</h3>
-              <p>신비로운 안개와 웅장한 산맥이 어우러진 절경</p>
+    <!-- 다섯 카드가 한 줄의 너비를 나눠 써요. -->
+    <section class="menu wrap" id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">This Is Our Menu!</h2>
+      <ul class="menu-cards">
+        <!-- 카드에 마우스를 올리거나 링크에 초점을 두면 상세 영역이 나타나요. -->
+        <li class="menu-card">
+          <span class="menu-number" aria-hidden="true">01</span>
+          <img class="menu-image" src="assets/01-steak.png" alt="">
+          <span class="menu-compact" aria-hidden="true">연어 스테이크</span>
+          <div class="menu-detail">
+            <h3>연어 스테이크</h3>
+            <p class="menu-description">고먐이 주방장이 만드는 고소하고 맛있는 연어 스테이크에요</p>
+            <div class="menu-actions">
+              <span class="price">가격 10,99 $</span>
+              <a class="pill menu-link" href="menu.html#dish-steak" aria-label="연어 스테이크 상세 설명 열기">View More <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
-
-        <!-- 2. 건축 -->
-        <article class="gallery-item architecture">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="현대적인 고층 빌딩">
-              <span class="tag">건축</span>
-            </div>
-            <div class="card-info">
-              <h3>모던 스카이라인</h3>
-              <p>하늘을 찌를 듯 솟아오른 기하학적 유리 마천루</p>
+        </li>
+        <!-- 카드에 마우스를 올리거나 링크에 초점을 두면 상세 영역이 나타나요. -->
+        <li class="menu-card">
+          <span class="menu-number" aria-hidden="true">02</span>
+          <img class="menu-image" src="assets/02-salad.png" alt="">
+          <span class="menu-compact" aria-hidden="true">연어 샐러드</span>
+          <div class="menu-detail">
+            <h3>연어 샐러드</h3>
+            <p class="menu-description">고먐이 주방장이 만드는 신선한 야채와 연어로 만든 샐러드에요</p>
+            <div class="menu-actions">
+              <span class="price">가격 8,99 $</span>
+              <a class="pill menu-link" href="menu.html#dish-salad" aria-label="연어 샐러드 상세 설명 열기">View More <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
-
-        <!-- 3. 동물 -->
-        <article class="gallery-item animals">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="눈밭 위의 붉은 여우">
-              <span class="tag">동물</span>
-            </div>
-            <div class="card-info">
-              <h3>설원의 붉은 여우</h3>
-              <p>하얀 눈 덮인 숲속에서 마주친 야생의 시선</p>
+        </li>
+        <!-- 카드에 마우스를 올리거나 링크에 초점을 두면 상세 영역이 나타나요. -->
+        <li class="menu-card">
+          <span class="menu-number" aria-hidden="true">03</span>
+          <img class="menu-image" src="assets/03-sushi.png" alt="">
+          <span class="menu-compact" aria-hidden="true">연어 초밥</span>
+          <div class="menu-detail">
+            <h3>연어 초밥</h3>
+            <p class="menu-description">고먐미 주방장이 만드는 전문적인 느낌이 나는 연어 초밥이에요</p>
+            <div class="menu-actions">
+              <span class="price">가격 3,99 $</span>
+              <a class="pill menu-link" href="menu.html#dish-sushi" aria-label="연어 초밥 상세 설명 열기">View More <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
-
-        <!-- 4. 여행 -->
-        <article class="gallery-item travel">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="에메랄드빛 해변">
-              <span class="tag">여행</span>
-            </div>
-            <div class="card-info">
-              <h3>에메랄드 해변</h3>
-              <p>파도가 부서지는 따스한 열대 해안가의 휴식</p>
+        </li>
+        <!-- 카드에 마우스를 올리거나 링크에 초점을 두면 상세 영역이 나타나요. -->
+        <li class="menu-card">
+          <span class="menu-number" aria-hidden="true">04</span>
+          <img class="menu-image" src="assets/04-pasta.png" alt="">
+          <span class="menu-compact" aria-hidden="true">연어 파스타</span>
+          <div class="menu-detail">
+            <h3>연어 파스타</h3>
+            <p class="menu-description">고먐이 주방장이 연어와 파스타면을 활용해서 만든 연어 파스타요리에요</p>
+            <div class="menu-actions">
+              <span class="price">가격 7,99 $</span>
+              <a class="pill menu-link" href="menu.html#dish-pasta" aria-label="연어 파스타 상세 설명 열기">View More <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
-
-        <!-- 5. 자연 -->
-        <article class="gallery-item nature">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="햇살이 비치는 침엽수림">
-              <span class="tag">자연</span>
-            </div>
-            <div class="card-info">
-              <h3>피톤치드 숲길</h3>
-              <p>나뭇가지 사이로 쏟아져 내리는 황금빛 아침 햇살</p>
+        </li>
+        <!-- 카드에 마우스를 올리거나 링크에 초점을 두면 상세 영역이 나타나요. -->
+        <li class="menu-card">
+          <span class="menu-number" aria-hidden="true">05</span>
+          <img class="menu-image" src="assets/05-rice-bowl.png" alt="">
+          <span class="menu-compact" aria-hidden="true">연어 덮밥</span>
+          <div class="menu-detail">
+            <h3>연어 덮밥</h3>
+            <p class="menu-description">고먐미 주방장이 연어와 여러 소스로 만든 연어 덮밥이에요</p>
+            <div class="menu-actions">
+              <span class="price">가격 8,99 $</span>
+              <a class="pill menu-link" href="menu.html#dish-rice-bowl" aria-label="연어 덮밥 상세 설명 열기">View More <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
+        </li>
+      </ul>
+    </section>
 
-        <!-- 6. 건축 -->
-        <article class="gallery-item architecture">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="미니멀한 인테리어와 빛">
-              <span class="tag">건축</span>
-            </div>
-            <div class="card-info">
-              <h3>빛과 공간의 미학</h3>
-              <p>직선과 곡선, 그림자가 빚어내는 구조적 아름다움</p>
-            </div>
-          </div>
-        </article>
+    <!-- 피그마와 같이 레시피 그림의 왼쪽 여백에 설명을 올려요. -->
+    <section class="cook wrap" id="cook" aria-labelledby="cook-title">
+      <div class="cook-copy">
+        <h2 id="cook-title">The Cat Chef Cook<br>the Salmon Food</h2>
+        <p>고양이 셰프는 여러분들을 위해서 요리를 해줄 수 있어서 원하는 요리를 선택하고 그 요리의 레시피를 탐색해보세요</p>
+        <a class="pill" href="recipe.html">Let’s Cook <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+  </main>
 
-        <!-- 7. 동물 -->
-        <article class="gallery-item animals">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1484406566174-9da000fda645?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="숲속의 사슴">
-              <span class="tag">동물</span>
-            </div>
-            <div class="card-info">
-              <h3>숲속의 파수꾼</h3>
-              <p>초록빛 숲속에서 조용히 고개를 든 기품 있는 사슴</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 8. 여행 -->
-        <article class="gallery-item travel">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="파리의 낭만적인 골목길">
-              <span class="tag">여행</span>
-            </div>
-            <div class="card-info">
-              <h3>오래된 유럽 골목</h3>
-              <p>발길 닿는 곳마다 역사와 낭만이 깃든 거리</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 9. 자연 -->
-        <article class="gallery-item nature">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="붉은 노을 아래 사막 사구">
-              <span class="tag">자연</span>
-            </div>
-            <div class="card-info">
-              <h3>바람이 만든 사구</h3>
-              <p>끝없이 펼쳐진 모래 언덕과 붉게 물든 황혼</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 10. 건축 -->
-        <article class="gallery-item architecture">
-          <div class="card">
-            <div class="img-box">
-              <img
-                src="https://images.unsplash.com/photo-1477959858617-67f30bc75b82?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="대도시의 야경과 다리">
-              <span class="tag">건축</span>
-            </div>
-            <div class="card-info">
-              <h3>도시의 밤과 교량</h3>
-              <p>밤하늘 아래 환하게 빛나는 도시 인프라의 위용</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 11. 동물 -->
-        <article class="gallery-item animals">
-          <div class="card">
-            <div class="img-box">
-              <img src="https://images.unsplash.com/photo-1543549790-8b5f4a028cfb?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="카리스마 있는 부엉이 클로즈업">
-              <span class="tag">동물</span>
-            </div>
-            <div class="card-info">
-              <h3>밤의 지배자 올빼미</h3>
-              <p>날카로운 눈빛과 정교한 깃털이 돋보이는 맹금류</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- 12. 여행 -->
-        <article class="gallery-item travel">
-          <div class="card">
-            <div class="img-box">
-              <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=600&h=450&q=80"
-                alt="도시의 화려한 네온 야경">
-              <span class="tag">여행</span>
-            </div>
-            <div class="card-info">
-              <h3>잠들지 않는 도시</h3>
-              <p>화려한 불빛과 활기가 넘쳐나는 도심 속 탐험</p>
-            </div>
-          </div>
-        </article>
-      </main>
-    </form>
-  </div>
-
+  <!-- 피그마처럼 로고와 소개는 왼쪽에, CHAPTERS와 CONTACT는 오른쪽에 배치해요. -->
+  <footer class="footer">
+    <div class="footer-content wrap">
+      <div class="footer-about">
+        <a class="brand" href="#home"><img src="assets/cat-chef-icon.png" alt="">CAT CHEF</a>
+        <p>안녕하세요 저희 웹사이트를 소개하자면 그냥 아무거나 하고싶은거 만드는 웹사이트입니다소개하려고하는데 뭐라고 해야할지 모르겠어요 그냥 재미로 만든거라 그래도 소개글에 3줄은 채우고싶은데 아 채웠다</p>
+        <small>© Cat Chef. All rights reserved.</small>
+      </div>
+      <div class="footer-columns">
+        <div>
+          <h2>CHAPTERS</h2>
+          <nav aria-label="하단 메뉴"><a href="menu.html">MENU</a><a href="recipe.html">COOK</a></nav>
+        </div>
+        <div>
+          <h2>CONTACT</h2>
+          <ul class="footer-contact">
+            <li><strong>Instagram:</strong> <span>yunseogjin113</span></li>
+            <li><strong>Phone Number:</strong> <span>010-2902-5171</span></li>
+            <li><strong>E-mail:</strong> <span>ilis-0123@naver.com</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
-
 </html>

@@ -1,348 +1,1021 @@
-/* ==========================================================================
-   CSS Reset & Base Settings
-   ========================================================================== */
-*, *::before, *::after {
-  box-sizing: border-box;
+/* 모든 영역의 너비에 패딩을 포함하고, 페이지 바탕에 전체 배경 PNG를 깔아요. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #191511;
+  background: #fff;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, .brand { font-family: "Cafe24 Ssurround", "Arial Rounded MT Bold", Pretendard, sans-serif; font-weight: 900; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #862f1c; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { width: 87.5%; max-width: 1680px; margin-inline: auto; }
+
+/* 히어로 위에 헤더를 겹치고 Flexbox로 로고와 메뉴를 양쪽에 배치해요. */
+.header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: clamp(14px, 2.6vw, 50px);
+}
+.brand, nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 32px); font-weight: 800; }
+.brand { gap: 10px; font-size: clamp(16px, 1.8vw, 34px); }
+.brand img { width: clamp(28px, 3vw, 56px); }
+.navigation { position: relative; }
+/* 피그마의 원형 버튼과 검은 가로선 세 개를 CSS로 그려요. */
+.navigation summary {
+  position: relative;
+  display: block;
+  list-style: none;
+  width: 1em;
+  height: 1em;
+  font-size: clamp(37px, 2.6042vw, 50px);
+  border-radius: 50%;
+  background: #ff5500;
+  color: transparent;
+  user-select: none;
+  cursor: pointer;
+}
+.navigation summary::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 25%;
+  width: 50%;
+  height: 8%;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: 0 -.18em #000, 0 .18em #000;
+  pointer-events: none;
+}
+.navigation summary::-webkit-details-marker { display: none; }
+.navigation div {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  display: grid;
+  gap: 10px;
+  width: max-content;
+  padding: 16px;
+  border-radius: 14px;
+  background: white;
+}
+
+/* 히어로 그림은 피그마와 같은 가로세로 비율로 표시해요. */
+.hero {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 16 / 9;
+  padding-bottom: 4.5vw;
+  background: url("assets/hero-artwork.png") center / cover no-repeat;
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: 57.86% 32.62%;
+  justify-content: space-between;
+  align-items: end;
+}
+h1, h2 { font-size: clamp(24px, 3.05vw, 60px); line-height: 1.13; letter-spacing: -.035em; }
+.hero p, .cook p { font-size: clamp(14px, 1.18vw, 23px); }
+/* 데스크톱에서는 제목 한 줄과 소개 세 줄을 유지해요. */
+@media (min-width: 801px) and (hover: hover) {
+  .hero h1 { white-space: nowrap; font-size: min(2.85vw, 55px); }
+  .hero .hero-intro { font-size: min(1.16vw, 22.3px); }
+  .hero-intro span { display: block; white-space: nowrap; }
+}
+.hero-links { display: flex; gap: 12px; margin-top: clamp(12px, 2.6vw, 50px); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: .55em 1.05em;
+  border-radius: 999px;
+  background: #fffdf9;
+  font-weight: 800;
+  white-space: nowrap;
+}
+/* 피그마 버튼의 기본 상태와 호버 상태를 같은 크기로 전환해요. */
+.pill { background: #ededed; transition: color .18s, background-color .18s; }
+.pill span {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background: #d7d7d7;
+  transition: transform .18s, background-color .18s;
+}
+.pill:is(:hover, :focus-visible) { color: white; background: #080808; }
+.pill:is(:hover, :focus-visible) span { background: #ff650c; transform: rotate(-90deg); }
+.hero-links .pill { flex: 1; }
+.header > nav > a:first-child { border-right: 1px solid #191511; padding-right: clamp(10px, 2vw, 32px); }
+.cook .pill { min-width: min(100%, 16.67vw); }
+
+/* 한 묶음이 화면을 덮도록 이미지 최소 폭을 잡고, 정확히 한 묶음만큼 이동해요. */
+.swipe { overflow: hidden; margin-block: clamp(32px, 6vw, 115px) clamp(30px, 5vw, 96px); }
+.swipe-track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+.swipe-group { display: flex; gap: 1vw; padding-right: 1vw; }
+.swipe-group img { width: max(calc(100vw / 12), clamp(98px, 10.78vw, 207px)); height: auto; border-radius: 14px; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* 모든 카드의 flex-grow는 1로 유지하고, 펼친 카드의 기본 폭만 부드럽게 늘려요.
+   1680px 줄에서는 펼친 카드가 544px, 나머지는 각각 264px이에요. */
+.menu h2 { text-align: center; margin-bottom: clamp(22px, 3.1vw, 60px); }
+.menu-cards {
+  display: flex;
+  gap: clamp(7px, 1.04vw, 20px);
+  list-style: none;
   margin: 0;
   padding: 0;
 }
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
-  line-height: 1.6;
-  min-height: 100vh;
-  padding: 3rem 1.5rem;
-}
-
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-/* ==========================================================================
-   Header Section
-   ========================================================================== */
-.header {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 9999px;
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.header h1 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-}
-
-.subtitle {
-  color: #94a3b8;
-  font-size: 1rem;
-}
-
-/* ==========================================================================
-   Checkboxes (Hidden)
-   ========================================================================== */
-input[type="checkbox"][name="filter"] {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* ==========================================================================
-   Filter Buttons (Navigation & Reset)
-   ========================================================================== */
-.filter-bar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.filter-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1.25rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #94a3b8;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  user-select: none;
-}
-
-.filter-btn:hover {
-  color: #ffffff;
-  background: #334155;
-  transform: translateY(-2px);
-}
-
-/* 체크 상태 표시용 사각 박스 */
-.check-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
-  border: 1.5px solid #64748b;
-  font-size: 11px;
-  font-weight: 900;
-  color: transparent;
-  transition: all 0.2s ease;
-}
-
-/* 초기화 버튼 (순수 HTML Reset 활용) */
-.reset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.65rem 1.1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-family: inherit;
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.reset-btn:hover {
-  background: #ef4444;
-  color: #ffffff;
-  border-color: #ef4444;
-  transform: translateY(-2px);
-}
-
-.reset-icon {
-  width: 15px;
-  height: 15px;
-}
-
-/* ==========================================================================
-   Active State Styling (체크박스 활성화 시 스타일)
-   ========================================================================== */
-#filter-nature:checked ~ .filter-bar label[for="filter-nature"],
-#filter-architecture:checked ~ .filter-bar label[for="filter-architecture"],
-#filter-animals:checked ~ .filter-bar label[for="filter-animals"],
-#filter-travel:checked ~ .filter-bar label[for="filter-travel"] {
-  color: #ffffff;
-  background: #2563eb;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
-  transform: translateY(-1px);
-}
-
-#filter-nature:checked ~ .filter-bar label[for="filter-nature"] .check-box,
-#filter-architecture:checked ~ .filter-bar label[for="filter-architecture"] .check-box,
-#filter-animals:checked ~ .filter-bar label[for="filter-animals"] .check-box,
-#filter-travel:checked ~ .filter-bar label[for="filter-travel"] .check-box {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #2563eb;
-}
-
-/* 하단 안내 힌트 문구 */
-.filter-hint {
-  text-align: center;
-  color: #64748b;
-  font-size: 0.9rem;
-  margin-bottom: 2.5rem;
-}
-
-.filter-hint strong {
-  color: #38bdf8;
-}
-
-/* ==========================================================================
-   Gallery Grid (4x3 Layout: 4 Columns on Desktop)
-   ========================================================================== */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.gallery-item {
-  display: block;
-  animation: fadeInScale 0.35s ease-out forwards;
-}
-
-/* ==========================================================================
-   Pure CSS Multi-Filter Logic (복수 선택 필터링 핵심 로직)
-   ========================================================================== */
-
-/* 1단계: 어떤 체크박스든 1개 이상 체크되면, 일단 모든 아이템 숨김 */
-#filter-nature:checked ~ .gallery-grid .gallery-item,
-#filter-architecture:checked ~ .gallery-grid .gallery-item,
-#filter-animals:checked ~ .gallery-grid .gallery-item,
-#filter-travel:checked ~ .gallery-grid .gallery-item {
-  display: none;
-}
-
-/* 2단계: 체크된 카테고리에 해당하는 아이템만 높은 우선순위로 다시 표시 (복수 선택 유지) */
-#filter-nature:checked ~ .gallery-grid .gallery-item.nature {
-  display: block;
-}
-
-#filter-architecture:checked ~ .gallery-grid .gallery-item.architecture {
-  display: block;
-}
-
-#filter-animals:checked ~ .gallery-grid .gallery-item.animals {
-  display: block;
-}
-
-#filter-travel:checked ~ .gallery-grid .gallery-item.travel {
-  display: block;
-}
-
-/* ==========================================================================
-   Card Component Design
-   ========================================================================== */
-.card {
-  background: #1e293b;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid #334155;
-  height: 100%;
+.menu-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #60a5fa;
-  box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.5);
-}
-
-.img-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(300px, 30.84vw, 592px);
+  padding: clamp(12px, 1.3vw, 25px);
+  border-radius: 24px;
   overflow: hidden;
-  background-color: #0f172a;
+  background: #fffaf6;
+  transition: flex-basis .32s ease;
 }
-
-.img-box img {
+.menu-number { font-size: clamp(12px, 1.05vw, 20px); }
+.menu-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: .58;
+  transition: opacity .32s ease, transform .32s ease;
+  pointer-events: none;
 }
 
-.card:hover .img-box img {
-  transform: scale(1.08);
-}
-
-.tag {
+/* 이미지와 그라데이션은 배경처럼 유지하고 제목과 설명만 아래에서 바뀌어요. */
+.menu-card::before {
   position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  padding: 0.25rem 0.65rem;
-  font-size: 0.75rem;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 55%, #ffffffdf);
+  transition: opacity .32s ease;
+  content: "";
+  pointer-events: none;
+}
+/* 상세 카드의 이미지 전체에 피그마의 흰색 선형 그라데이션을 덮어요. */
+.menu-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, #fff 0%, #ffffff00 100%);
+  opacity: 0;
+  transition: opacity .32s ease;
+  content: "";
+  pointer-events: none;
+}
+.menu-compact {
+  position: absolute;
+  bottom: clamp(12px, 1.3vw, 25px);
+  font-size: clamp(15px, 1.45vw, 28px);
   font-weight: 700;
-  border-radius: 6px;
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(4px);
-  color: #38bdf8;
-  letter-spacing: 0.02em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  transition: opacity .18s ease;
 }
-
-.card-info {
-  padding: 1.2rem;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
+.menu-detail {
+  position: absolute;
+  inset: auto clamp(12px, 1.3vw, 25px) clamp(12px, 1.3vw, 25px);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .26s ease;
 }
+.menu-detail h3 { font-size: clamp(15px, 1.45vw, 28px); }
+.menu-description { font-size: clamp(13px, 1vw, 18px); }
+.menu-actions { display: flex; align-items: center; gap: .65em; margin-top: .65em; }
+.menu-actions > * { font-size: clamp(12px, .87vw, 16px); }
+.price { padding: .5em .85em; border-radius: 999px; background: #eee; font-weight: 700; white-space: nowrap; }
 
-.card-info h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  margin-bottom: 0.4rem;
-}
-
-.card-info p {
-  font-size: 0.85rem;
-  color: #94a3b8;
-  line-height: 1.45;
-}
-
-/* ==========================================================================
-   Animations
-   ========================================================================== */
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.96) translateY(8px);
-  }
-  to {
+@media (min-width: 801px) and (hover: hover) {
+  /* 같은 그림 레이어를 유지하고 선명도, 크기, 상세 설명만 전환해요. */
+  .menu-card:is(:hover, :focus-within) { flex-basis: 16.666667%; }
+  .menu-card:is(:hover, :focus-within)::before { opacity: 0; }
+  .menu-card:is(:hover, :focus-within)::after { opacity: 1; }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover)::before { opacity: 1; }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover)::after { opacity: 0; }
+  .menu-card:is(:hover, :focus-within) .menu-image { opacity: .83; transform: scale(1.035); }
+  .menu-card:is(:hover, :focus-within) .menu-compact { opacity: 0; }
+  .menu-card:is(:hover, :focus-within) .menu-detail {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: none;
+    pointer-events: auto;
+  }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) { flex-basis: 0; }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-compact { opacity: 1; }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-image { opacity: .58; transform: none; }
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-detail { pointer-events: none; opacity: 0; }
+}
+
+/* 레시피 배너 아래쪽에 제목, 설명, 링크를 모아요. */
+.cook {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 1680 / 942;
+  margin-block: clamp(36px, 6vw, 115px);
+  padding: clamp(20px, 5.8vw, 112px);
+  background: #fff3e7 url("assets/recipe-banner.png") center / cover no-repeat;
+  border-radius: 30px;
+}
+.cook-copy { width: 39%; }
+.cook p { margin-block: 12px clamp(12px, 2vw, 38px); }
+/* 피그마 푸터의 양쪽 여백, 로고 영역, 오른쪽 두 열을 맞춰요. */
+.footer {
+  background: #fff;
+  border-block: 1px solid #e8e8e8;
+  padding-block: clamp(24px, 3.125vw, 60px) clamp(24px, 2.083vw, 40px);
+  margin-bottom: clamp(20px, 5.89vw, 113px);
+}
+.footer-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.footer-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: clamp(176px, 14vw, 269px);
+  max-width: 544px;
+}
+/* 첨부 .fig에서 확인한 푸터용 글꼴을 프로젝트 파일에서 불러와요. */
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Footer Baloo Da";
+  src: url("assets/fonts/BalooDa-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Footer Inter";
+  src: url("assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.footer-content {
+  color: #000;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+.footer-about .brand {
+  min-height: clamp(46px, 4.01vw, 77px);
+  gap: clamp(8px, .625vw, 12px);
+  font-family: "Footer Baloo Da", sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.675;
+  letter-spacing: 0;
+}
+.footer-about .brand img { width: auto; height: clamp(46px, 4.01vw, 77px); }
+.footer-about p { margin-top: 10px; }
+.footer-about small {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: "Footer Inter", sans-serif;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+.footer-columns {
+  display: grid;
+  grid-template-columns: 17.45% minmax(0, 1fr);
+  column-gap: 22.51%;
+  width: 31.73%;
+}
+.footer-columns h2 {
+  margin-bottom: clamp(18px, 2.0833vw, 40px);
+  color: #898989;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.footer-columns nav, .footer-columns ul {
+  display: grid;
+  gap: clamp(10px, 1.04167vw, 20px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.footer-columns nav, .footer-contact strong { font-weight: 500; }
+.footer-contact li { overflow-wrap: anywhere; }
+.footer-contact span { color: #898989; font-weight: 400; }
+
+/* 작은 화면과 터치 화면에서는 상세 내용을 카드 안에 항상 보여줘요. */
+@media (max-width: 800px), (hover: none) {
+  .hero {
+    aspect-ratio: auto;
+    padding: 61vw 0 24px;
+    background-size: 100% auto;
+    background-position: top center;
+  }
+  .hero-content { grid-template-columns: 1fr; gap: 12px; }
+  .hero-links { flex-wrap: wrap; }
+  .hero-links .pill { flex: 0 1 auto; }
+  .menu-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .menu-card { height: auto; min-height: 270px; }
+  .menu-card .menu-image { position: static; height: auto; aspect-ratio: 494 / 346; object-fit: contain; opacity: 1; }
+  .menu-compact { display: none; }
+  .menu-cards .menu-card .menu-detail { position: static; opacity: 1; transform: none; pointer-events: auto; }
+  .menu-actions { flex-wrap: wrap; }
+  .footer-content { flex-wrap: wrap; }
+  .footer-about, .footer-columns { flex: 1 1 100%; }
+  .cook { aspect-ratio: auto; padding-top: 49vw; background-size: 100% auto; background-position: top center; }
+  .cook-copy { width: 100%; }
+}
+
+/* 움직임을 줄이도록 설정한 환경에서는 스와이프를 직접 스크롤할 수 있어요. */
+@media (prefers-reduced-motion: reduce) {
+  .swipe { overflow-x: auto; }
+  .swipe-track { animation: none; }
+  .swipe-group:nth-child(2) { display: none; }
+  .pill, .pill span, .menu-card, .menu-card::before, .menu-card::after, .menu-image, .menu-compact, .menu-detail { transition: none; }
+}
+
+/* 메뉴 페이지와 상세 모달 스타일 */
+/* 메뉴 화면은 피그마의 흰 배경과 1920px 그리드에 맞춰 배치해요. */
+.menu-page { background: #fff; color: #000; }
+.dish-list {
+  padding-top: clamp(108px, 13.54vw, 260px);
+  padding-bottom: clamp(48px, 8.8021vw, 169px);
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+/* 메뉴는 왼쪽에서 오른쪽 순서로 두 열에 배치해요. */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 6.9792vw, 134px);
+  row-gap: clamp(20px, 3.6458vw, 70px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.dish-grid li { scroll-margin-block: 24px; }
+.dish-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  aspect-ratio: 773 / 463;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.56vw, 30px);
+  background: #fcf4eb;
+  cursor: pointer;
+}
+.dish-card img {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dish-card h2, .dish-price {
+  position: absolute;
+  margin: 0;
+  font: 700 clamp(17px, 1.875vw, 36px) / 1.19444 "Footer Pretendard", Pretendard, sans-serif;
+  letter-spacing: 0;
+}
+.dish-card h2 { top: 6.4795%; left: 3.881%; }
+.dish-price { right: 3.881%; bottom: 6.4795%; }
+
+/* 수업 예제의 :target을 사용해 선택한 모달만 표시해요. */
+.dish-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+.dish-modal:target { display: flex; }
+.dish-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(20px);
+}
+html:has(.dish-modal:target),
+body:has(.dish-modal:target) { overflow: hidden; }
+.dish-modal:target { overscroll-behavior: none; }
+
+/* 원본 모달에 쓰인 Pretendard Bold를 프로젝트에서 불러와요. */
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* 피그마의 763px 모달과 그 안쪽 여백을 그대로 적용해요. */
+.dish-panel {
+  position: relative;
+  flex: none;
+  width: 763px;
+  padding: 40px 30px 80px;
+  border-radius: 30px;
+  background: #fff;
+  color: #000;
+}
+.dish-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-inline: 10px;
+  margin-bottom: 20px;
+}
+.dish-panel h2 {
+  font: 700 48px / 1 "Footer Pretendard", Pretendard, sans-serif;
+  letter-spacing: -.02em;
+}
+
+/* 59px 버튼 안에 55px의 주황색 원과 흰 대각선 두 개를 그려요. */
+.dish-close {
+  position: relative;
+  display: grid;
+  flex: 0 0 59px;
+  width: 59px;
+  height: 59px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #ff5900 93.22%, transparent 94%);
+}
+.dish-close span { display: none; }
+.dish-close::before, .dish-close::after {
+  grid-area: 1 / 1;
+  width: 33px;
+  height: 5.5px;
+  background: #fff;
+  content: "";
+}
+.dish-close::before { transform: rotate(45deg); }
+.dish-close::after { transform: rotate(-45deg); }
+
+.dish-panel img {
+  width: 100%;
+  aspect-ratio: 703 / 534.41;
+  border-radius: 30px;
+  background: #fcf4eb;
+  object-fit: cover;
+}
+.dish-panel p {
+  margin-top: 50px;
+  font-size: 24px;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+.dish-panel p strong { font-weight: 700; }
+
+/* 화면이 작아지면 안쪽 치수는 유지하고 모달 전체를 같은 비율로 줄여요. */
+@supports (zoom: calc(2px / 1px)) {
+  .dish-panel {
+    zoom: min(1, calc((100vw - 40px) / 763px), calc((100dvh - 40px) / 861px));
   }
 }
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-/* Tablet (최대 3열) */
-@media (max-width: 1080px) {
-  .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
+@supports not (zoom: calc(2px / 1px)) {
+  @media (max-width: 802px), (max-height: 900px) { .dish-panel { zoom: .8; } }
+  @media (max-width: 650px), (max-height: 730px) { .dish-panel { zoom: .62; } }
+  @media (max-width: 510px), (max-height: 575px) { .dish-panel { zoom: .45; } }
+  @media (max-width: 380px), (max-height: 430px) { .dish-panel { zoom: .4; } }
+}
+
+/* 메뉴 푸터는 피그마의 원본 프레임에 맞춰 별도로 배치해요. */
+.menu-page .footer {
+  min-height: 371px;
+  margin-bottom: 0;
+  padding-block: 60px 50px;
+  border-color: #898989;
+}
+.menu-page .footer-about { min-height: 259px; }
+.menu-page .footer-about .brand { min-height: 79px; gap: 10px; }
+.menu-page .footer-about .brand img { width: 68px; height: 79px; object-fit: fill; }
+.menu-page .footer-about p { word-break: normal; }
+.menu-page .footer-columns h2 { margin-bottom: 40px; }
+.menu-page .footer-columns nav, .menu-page .footer-columns ul { gap: 20px; }
+@media (max-width: 800px) {
+  .menu-page .footer { min-height: 0; padding-block: 32px; }
+  .menu-page .footer-about { min-height: 0; }
+  .menu-page .footer-columns h2 { margin-bottom: 18px; }
+  .menu-page .footer-columns nav, .menu-page .footer-columns ul { gap: 10px; }
+}
+@media (max-width: 600px) {
+  .dish-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 양쪽 페이지의 헤더에 같은 피그마 서체와 버튼 색을 적용해요. */
+.header .brand, .header > nav { font-family: "Footer Baloo Da", sans-serif; font-weight: 400; }
+.header .navigation summary { background-color: #ff5900; }
+
+/* 메인 페이지의 서체와 기본 색상을 적용해요. */
+.home-page { color: #000; background: #fff; }
+.home-page .hero h1,
+.home-page .menu > h2,
+.home-page .cook h2 {
+  font-family: "Footer Baloo Da", sans-serif;
+  font-weight: 400;
+}
+.home-page .hero-intro, .home-page .cook p, .home-page .menu-card, .home-page .pill {
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+.home-page .pill { background: #eee; }
+.home-page .pill span { background: #d8d8d8; }
+.home-page .pill:is(:hover, :focus-visible) { background: #000; color: #fff; }
+.home-page .pill:is(:hover, :focus-visible) span { background: #ff5900; }
+
+/* 메인과 메뉴에서 동일한 헤더 치수를 사용해요. */
+@media (min-width: 1000px) and (hover: hover) {
+  .header { --header-unit: min(1px, .0520833333vw); }
+  .header {
+    height: calc(139 * var(--header-unit));
+    padding-block: 0;
+    padding-inline: calc(10 * var(--header-unit));
+  }
+  .header .brand { font-size: calc(40 * var(--header-unit)); gap: calc(10 * var(--header-unit)); }
+  .header .brand img { width: calc(68 * var(--header-unit)); height: calc(79 * var(--header-unit)); }
+  .header > nav { gap: 0; font-size: calc(32 * var(--header-unit)); line-height: 1.6875; }
+  .header > nav > a { padding-inline: calc(30 * var(--header-unit)); }
+  .header > nav > a:first-child { border-color: #000; }
+  .header .navigation { margin-left: calc(92 * var(--header-unit)); }
+  .header .navigation summary { font-size: calc(50 * var(--header-unit)); }
+}
+
+/* 1920px 원본의 치수를 기준으로, 데스크톱은 같은 비율로 축소해요. */
+@media (min-width: 1000px) and (hover: hover) {
+  .home-page { --figma-unit: min(1px, .0520833333vw); }
+  /* 히어로의 제목·소개·버튼을 y=760~994 안에서 정렬해요. */
+  .home-page .hero {
+    height: calc(1080 * var(--figma-unit));
+    padding-bottom: calc(86 * var(--figma-unit));
+    background-size: auto 100%;
+  }
+  .home-page .hero-content { grid-template-columns: 57.857% 32.619%; }
+  .home-page .hero h1,
+  .home-page .menu > h2,
+  .home-page .cook h2 {
+    font-size: calc(64 * var(--figma-unit));
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .home-page .hero .hero-intro,
+  .home-page .cook p {
+    font-size: calc(24 * var(--figma-unit));
+    line-height: 1.6;
+    letter-spacing: -.02em;
+  }
+  .home-page .hero-links { margin-top: calc(58.8 * var(--figma-unit)); }
+  .home-page .cook .pill {
+    position: relative;
+    justify-content: center;
+    height: calc(60 * var(--figma-unit));
+    padding-inline: calc(49 * var(--figma-unit));
+    font-size: calc(24 * var(--figma-unit));
+    line-height: 1;
+  }
+  .home-page .cook .pill span {
+    position: absolute;
+    right: calc(10 * var(--figma-unit));
+    width: calc(40 * var(--figma-unit));
+    height: calc(40 * var(--figma-unit));
+  }
+
+  /* 이미지 띠 y=1211, 메뉴 제목 y=1613, 카드 시작 y=1737. */
+  .home-page .swipe {
+    height: calc(325 * var(--figma-unit));
+    margin-block: calc(131 * var(--figma-unit)) calc(77 * var(--figma-unit));
+  }
+  .home-page .swipe-group { gap: calc(20 * var(--figma-unit)); padding-right: calc(20 * var(--figma-unit)); }
+  .home-page .swipe-group img { width: calc(207 * var(--figma-unit)); height: calc(325 * var(--figma-unit)); border-radius: 0; }
+  .home-page .menu > h2 { margin-bottom: calc(60 * var(--figma-unit)); }
+  .home-page .menu-cards { gap: calc(20 * var(--figma-unit)); }
+  .home-page .menu-card {
+    height: calc(592 * var(--figma-unit));
+    padding: calc(40 * var(--figma-unit)) calc(25 * var(--figma-unit));
+    border-radius: calc(30 * var(--figma-unit));
+    background: #fff;
+  }
+  .home-page .menu-number { font-size: calc(24 * var(--figma-unit)); line-height: 1; letter-spacing: -.02em; }
+  .home-page .menu-compact { bottom: calc(40 * var(--figma-unit)); font-size: calc(22 * var(--figma-unit)); }
+  .home-page .menu-detail { inset: auto calc(25 * var(--figma-unit)) calc(40 * var(--figma-unit)); }
+  .home-page .menu-detail h3 { font-size: calc(32 * var(--figma-unit)); line-height: 1; margin-bottom: calc(15 * var(--figma-unit)); }
+  .home-page .menu-description { font-size: calc(18 * var(--figma-unit)); line-height: 1.45; max-width: 26em; }
+  .home-page .menu-actions { margin-top: calc(20 * var(--figma-unit)); gap: calc(15 * var(--figma-unit)); }
+  .home-page .menu-actions > * { font-size: calc(16 * var(--figma-unit)); line-height: 1; }
+
+  /* 레시피 배너는 y=2500, 푸터는 y=3699에서 시작해요. */
+  .home-page .cook {
+    height: calc(942 * var(--figma-unit));
+    margin-block: calc(171 * var(--figma-unit)) calc(257 * var(--figma-unit));
+    padding: 0 calc(75 * var(--figma-unit)) calc(81 * var(--figma-unit));
+    border-radius: calc(30 * var(--figma-unit));
+  }
+  .home-page .cook-copy { width: calc(579 * var(--figma-unit)); }
+  .home-page .cook h2 { line-height: 1.2; }
+  .home-page .cook p { margin: calc(20 * var(--figma-unit)) 0 calc(80 * var(--figma-unit)); }
+  .home-page .cook .pill { width: calc(320 * var(--figma-unit)); min-width: 0; }
+
+  .home-page .footer {
+    height: calc(371 * var(--figma-unit));
+    margin: 0;
+    padding: calc(60 * var(--figma-unit)) 0 calc(50 * var(--figma-unit));
+    border-color: #898989;
+  }
+  .home-page .footer-content { height: 100%; font-size: calc(16 * var(--figma-unit)); }
+  .home-page .footer-about { min-height: 100%; max-width: calc(544 * var(--figma-unit)); }
+  .home-page .footer-about .brand { min-height: 0; font-size: calc(40 * var(--figma-unit)); gap: calc(10 * var(--figma-unit)); }
+  .home-page .footer-about .brand img { width: calc(68 * var(--figma-unit)); height: calc(79 * var(--figma-unit)); }
+  .home-page .footer-about p { margin-top: calc(10 * var(--figma-unit)); }
+  .home-page .footer-about small { font-size: inherit; line-height: calc(18 * var(--figma-unit)); }
+  .home-page .footer-columns h2 { margin-bottom: calc(40 * var(--figma-unit)); }
+  .home-page .footer-columns nav, .home-page .footer-columns ul { gap: calc(20 * var(--figma-unit)); }
+}
+
+/* 레시피 페이지: 1920 × 1080 피그마 프레임을 기준으로 배치해요. */
+.recipe-page {
+  --recipe-unit: min(1px, .0520833333vw);
+  --ingredient-idle: #fbd0bc;
+  --ingredient-active: #ff834a;
+  background: #fcf4eb;
+  color: #000;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+/* 버튼, 조리대, 재료 이미지는 모두 같은 피그마 캔버스 너비를 기준으로 배치해요. */
+.recipe-main { width: min(100%, 1920px); margin-inline: auto; container-type: inline-size; }
+.recipe-layout {
+  --recipe-unit: .0520833333333333cqw;
+  position: relative;
+  aspect-ratio: 1920 / 1080;
+}
+.recipe-controls {
+  position: absolute;
+  z-index: 1;
+  top: calc(181 * var(--recipe-unit));
+  left: 6.25%;
+  display: grid;
+  justify-items: start;
+  gap: calc(80 * var(--recipe-unit));
+}
+.recipe-options {
+  display: grid;
+  justify-items: start;
+  gap: calc(30 * var(--recipe-unit));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 체크박스는 화면에서 가리고, Tab과 Space로 선택할 수 있게 해요. */
+.recipe-option, .recipe-start { position: relative; cursor: pointer; }
+.recipe-option input, .recipe-start input, .recipe-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.recipe-pill, .recipe-start span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  transition: background-color .18s ease;
+}
+/* 피그마 버튼처럼 아이콘과 텍스트를 한 줄로 놓고, 내용에 맞춰 너비를 잡아요. */
+.recipe-pill {
+  gap: calc(20 * var(--recipe-unit));
+  height: calc(70 * var(--recipe-unit));
+  padding: calc(17 * var(--recipe-unit)) calc(30 * var(--recipe-unit));
+  font-size: calc(24 * var(--recipe-unit));
+  white-space: nowrap;
+  background: var(--ingredient-idle);
+}
+.recipe-pill img {
+  flex: none;
+  width: calc(45 * var(--recipe-unit));
+  height: calc(36 * var(--recipe-unit));
+  object-fit: contain;
+}
+.recipe-start span {
+  width: calc(207 * var(--recipe-unit));
+  height: calc(62 * var(--recipe-unit));
+  font-size: calc(30 * var(--recipe-unit));
+  background: var(--ingredient-active);
+}
+@media (hover: hover) {
+  .recipe-option:hover .recipe-pill { background: var(--ingredient-active); }
+  .recipe-start:hover span { background: #ff712e; }
+}
+
+/* 호버와 달리 :checked 색은 포인터를 치워도 유지돼요. */
+.recipe-option input:checked + .recipe-pill { background: var(--ingredient-active); }
+/* 조리 결과를 본 뒤 다시 누르면 재료 선택 화면으로 돌아가요. */
+.recipe-start .recipe-retry-label { display: none; }
+.recipe-start input:checked ~ .recipe-start-label { display: none; }
+.recipe-start input:checked ~ .recipe-retry-label { display: flex; background: #ff5900; }
+.recipe-option input:focus-visible + .recipe-pill,
+.recipe-start input:focus-visible ~ span { outline: 3px solid #862f1c; outline-offset: 4px; }
+
+/* PNG의 투명 여백을 감안해 고양이와 도마의 보이는 윤곽을 피그마에 맞춰요. */
+.recipe-stage { position: absolute; inset: 0; }
+.recipe-counter {
+  position: absolute;
+  left: calc(100% * 220 / 1920);
+  top: calc(100% * 140 / 1080);
+  width: calc(100% * 1580 / 1920);
+  height: calc(100% * 907 / 1080);
+  object-fit: contain;
+}
+/* 눈과 입만 바꿔서 고양이와 도마의 위치가 그대로 유지돼요. */
+.recipe-counter--complete, .recipe-counter--incomplete {
+  /* 표정 이미지가 아래쪽 수염을 덮지 않도록 눈과 입만 표시해요. */
+  clip-path: polygon(29.4% 31%, 44% 31%, 44% 41%, 43% 42.5%, 43% 50%,
+                     31% 50%, 31% 42.5%, 29.4% 41%);
+  pointer-events: none;
+}
+.recipe-counter--complete { display: var(--recipe-face-complete, none); }
+.recipe-counter--incomplete { display: var(--recipe-face-incomplete, none); }
+.recipe-layout:has(#recipe-start:checked) { --recipe-face-incomplete: block; }
+
+.recipe-tray {
+  position: absolute;
+  left: calc(1087 * var(--recipe-unit));
+  bottom: calc(380 * var(--recipe-unit));
+  width: calc(500 * var(--recipe-unit));
+  display: var(--recipe-tray-display, flex);
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.recipe-ingredient { display: none; width: calc(120 * var(--recipe-unit)); height: auto; }
+
+/* 각 체크박스는 조리대의 해당 재료 그림 하나를 제어해요. */
+.recipe-layout:has(#ingredient-rice:checked) .recipe-ingredient--rice,
+.recipe-layout:has(#ingredient-noodles:checked) .recipe-ingredient--noodles,
+.recipe-layout:has(#ingredient-salmon:checked) .recipe-ingredient--salmon,
+.recipe-layout:has(#ingredient-vegetables:checked) .recipe-ingredient--vegetables,
+.recipe-layout:has(#ingredient-wasabi:checked) .recipe-ingredient--wasabi,
+.recipe-layout:has(#ingredient-lemon-sauce:checked) .recipe-ingredient--lemon-sauce,
+.recipe-layout:has(#ingredient-cream-sauce:checked) .recipe-ingredient--cream-sauce { display: block; }
+
+/* 모든 결과 안내를 고양이 얼굴 옆 말풍선으로 보여줘요. */
+.recipe-speech {
+  position: absolute;
+  z-index: 1;
+  top: calc(385 * var(--recipe-unit));
+  left: calc(1095 * var(--recipe-unit));
+  width: max-content;
+  max-width: 34%;
+  margin: 0;
+  padding: calc(19 * var(--recipe-unit)) calc(26 * var(--recipe-unit));
+  border: max(1px, calc(3 * var(--recipe-unit))) solid #34291f;
+  border-radius: calc(24 * var(--recipe-unit));
+  background: #fffdf8;
+  color: #34291f;
+  font-size: clamp(11px, calc(24 * var(--recipe-unit)), 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.recipe-speech::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: max(6px, calc(16 * var(--recipe-unit)));
+  aspect-ratio: 1;
+  border: inherit;
+  border-top: 0;
+  border-right: 0;
+  background: inherit;
+  transform: translate(-58%, -50%) rotate(45deg);
+  content: "";
+}
+.recipe-status { display: none; }
+
+/* 조리 시작을 누르기 전에는 결과나 안내 문구를 표시하지 않아요. */
+.recipe-layout:has(#recipe-start:checked):not(:has([name="ingredient"]:checked)) .recipe-status--empty {
+  display: block;
+}
+/* 재료를 골라 조리하면 완성 또는 실패 결과 이미지가 재료 자리를 대신해요. */
+.recipe-layout:has(#recipe-start:checked):has([name="ingredient"]:checked) {
+  --recipe-tray-display: none;
+}
+.recipe-layout:has(#recipe-start:checked):has([name="ingredient"]:checked) .recipe-status--invalid {
+  display: var(--recipe-hint-display, block);
+}
+
+/* 말풍선은 고양이 옆에, 완성 요리 그림은 조리대 위에 따로 놓아요. */
+.recipe-result { margin: 0; }
+.recipe-result img {
+  position: absolute;
+  left: calc(1337 * var(--recipe-unit));
+  bottom: calc(380 * var(--recipe-unit));
+  width: calc(306 * var(--recipe-unit));
+  height: auto;
+  border-radius: calc(20 * var(--recipe-unit));
+  transform: translateX(-50%);
+}
+
+/* 잘못된 조합으로 조리를 시작하면 실패 요리가 한 번 날아가 착지해요. */
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-status--invalid > img {
+    animation: recipe-failed-toss .72s both;
+  }
+  @keyframes recipe-failed-toss {
+    0% {
+      opacity: 0;
+      transform: translate(calc(-50% - 425 * var(--recipe-unit)), calc(-95 * var(--recipe-unit))) rotate(-24deg) scale(.25);
+      animation-timing-function: ease-out;
+    }
+    18% { opacity: 1; }
+    48% {
+      transform: translate(calc(-50% - 185 * var(--recipe-unit)), calc(-175 * var(--recipe-unit))) rotate(19deg) scale(.76);
+      animation-timing-function: ease-in;
+    }
+    78% {
+      transform: translateX(-50%) rotate(-5deg) scale(1.07, .91);
+      animation-timing-function: ease-out;
+    }
+    90% {
+      transform: translate(-50%, calc(-13 * var(--recipe-unit))) rotate(3deg) scale(.99, 1.02);
+      animation-timing-function: ease-in;
+    }
+    100% { opacity: 1; transform: translateX(-50%); }
   }
 }
 
-/* Tablet Small / Mobile Landscape (2열) */
-@media (max-width: 768px) {
-  body {
-    padding: 2rem 1rem;
+/* 완성 요리가 올라오고 접시 양옆의 반짝임이 잠깐 나타나요. */
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-result:not(.recipe-status) > img {
+    animation: recipe-dish-reveal .5s cubic-bezier(.2, .75, .3, 1) both;
   }
-  .header h1 {
-    font-size: 1.85rem;
+  .recipe-result:not(.recipe-status)::before,
+  .recipe-result:not(.recipe-status)::after {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(475 * var(--recipe-unit));
+    color: #ec9e48;
+    font-size: calc(50 * var(--recipe-unit));
+    line-height: 1;
+    pointer-events: none;
+    content: "✦";
+    animation: recipe-dish-sparkle .65s .12s both;
   }
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+  .recipe-result:not(.recipe-status)::before { left: calc(1150 * var(--recipe-unit)); }
+  .recipe-result:not(.recipe-status)::after {
+    left: calc(1480 * var(--recipe-unit));
+    bottom: calc(515 * var(--recipe-unit));
+    font-size: calc(37 * var(--recipe-unit));
+    animation-delay: .22s;
+  }
+
+  @keyframes recipe-dish-reveal {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, calc(32 * var(--recipe-unit))) scale(.84);
+    }
+    70% {
+      opacity: 1;
+      transform: translate(-50%, calc(-9 * var(--recipe-unit))) scale(1.045);
+    }
+    100% { opacity: 1; transform: translateX(-50%); }
+  }
+  @keyframes recipe-dish-sparkle {
+    0% { opacity: 0; transform: translateY(0) scale(.35); }
+    32% { opacity: 1; transform: translateY(calc(-12 * var(--recipe-unit))) scale(1); }
+    100% { opacity: 0; transform: translateY(calc(-35 * var(--recipe-unit))) scale(.6); }
   }
 }
 
-/* Mobile Portrait (1열) */
-@media (max-width: 480px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .filter-bar {
-    gap: 0.5rem;
-  }
-  .filter-btn, .reset-btn {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.85rem;
-  }
+/* 연어 초밥: 지정한 재료를 모두 골랐을 때, 추가 재료가 없으면 완성돼요. */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-rice:checked):has(#ingredient-salmon:checked):has(#ingredient-wasabi:checked):not(:has([name="ingredient"]:checked:not(#ingredient-rice, #ingredient-salmon, #ingredient-wasabi))) {
+  --recipe-result-sushi: block;
+  --recipe-tray-display: none;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+}
+.recipe-result--sushi { display: var(--recipe-result-sushi, none); }
+
+/* 연어 덮밥: 지정한 재료를 모두 골랐을 때, 추가 재료가 없으면 완성돼요. */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-salmon:checked):has(#ingredient-rice:checked):has(#ingredient-vegetables:checked):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-rice, #ingredient-vegetables, #ingredient-lemon-sauce))) {
+  --recipe-result-rice-bowl: block;
+  --recipe-tray-display: none;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+}
+.recipe-result--rice-bowl { display: var(--recipe-result-rice-bowl, none); }
+
+/* 연어 스테이크: 지정한 재료를 모두 골랐을 때, 추가 재료가 없으면 완성돼요. */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-salmon:checked):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-lemon-sauce))) {
+  --recipe-result-steak: block;
+  --recipe-tray-display: none;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+}
+.recipe-result--steak { display: var(--recipe-result-steak, none); }
+
+/* 연어 파스타: 지정한 재료를 모두 골랐을 때, 추가 재료가 없으면 완성돼요. */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-salmon:checked):has(#ingredient-noodles:checked):has(#ingredient-cream-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-noodles, #ingredient-cream-sauce))) {
+  --recipe-result-pasta: block;
+  --recipe-tray-display: none;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+}
+.recipe-result--pasta { display: var(--recipe-result-pasta, none); }
+
+/* 연어 샐러드: 지정한 재료를 모두 골랐을 때, 추가 재료가 없으면 완성돼요. */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-salmon:checked):has(#ingredient-vegetables:checked):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-vegetables, #ingredient-lemon-sauce))) {
+  --recipe-result-salad: block;
+  --recipe-tray-display: none;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+}
+.recipe-result--salad { display: var(--recipe-result-salad, none); }
+
+
+/* 작은 화면에서는 공통 헤더와 캔버스가 겹치지 않도록 위쪽만 띄워요. */
+@media (max-width: 600px) {
+  .recipe-main { margin-top: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recipe-pill, .recipe-start span { transition: none; }
+}
+
+
+/* 히어로 버튼의 원본 비율: 264 × 60, 버튼 사이 20, 화살표 40 × 40. */
+.home-page .hero-links {
+  --hero-button-unit: min(1px, .0520833333vw);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(548 * var(--hero-button-unit));
+  max-width: 100%;
+  gap: calc(20 * var(--hero-button-unit));
+}
+.home-page .hero-links .pill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(40 * var(--hero-button-unit));
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  aspect-ratio: 264 / 60;
+  padding: 0 calc(10 * var(--hero-button-unit));
+  font-size: calc(24 * var(--hero-button-unit));
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-align: center;
+}
+.home-page .hero-links .pill span {
+  width: calc(40 * var(--hero-button-unit));
+  height: calc(40 * var(--hero-button-unit));
+  padding: 0;
+}
+@media (max-width: 800px), (hover: none) {
+  .home-page .hero-links { --hero-button-unit: clamp(.65px, .12vw, 1px); }
+  .home-page .hero-links .pill { min-height: 44px; }
 }

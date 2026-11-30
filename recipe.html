@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cook | Cat Chef</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="recipe-page">
+  <header class="header wrap">
+    <a class="brand" href="index.html"><img src="assets/cat-chef-icon.png" alt="">CAT CHEF</a>
+    <nav aria-label="주 메뉴">
+      <a href="menu.html">Menu</a>
+      <a href="recipe.html" aria-current="page">Cook</a>
+      <details class="navigation">
+        <summary aria-label="빠른 메뉴">☰</summary>
+        <div><a href="menu.html">메뉴 둘러보기</a><a href="recipe.html">요리 소개</a></div>
+      </details>
+    </nav>
+  </header>
+  <main class="recipe-main" aria-label="연어 요리 챌린지">
+    <form class="recipe-layout">
+      <!-- 기본 체크박스로 재료를 선택하고, 같은 버튼을 다시 눌러 해제해요. -->
+      <div class="recipe-controls">
+        <fieldset class="recipe-options">
+          <legend class="recipe-visually-hidden">재료 선택</legend>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-rice">
+            <span class="recipe-pill"><img src="assets/recipe/01-rice.png" alt="" width="45" height="36">밥</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-noodles">
+            <span class="recipe-pill"><img src="assets/recipe/02-noodles.png" alt="" width="45" height="36">면</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-salmon">
+            <span class="recipe-pill"><img src="assets/recipe/03-salmon.png" alt="" width="45" height="36">연어</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-vegetables">
+            <span class="recipe-pill"><img src="assets/recipe/04-vegetables.png" alt="" width="45" height="36">야채</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-wasabi">
+            <span class="recipe-pill"><img src="assets/recipe/05-wasabi.png" alt="" width="45" height="36">와사비</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-lemon-sauce">
+            <span class="recipe-pill"><img src="assets/recipe/06-lemon-sauce.png" alt="" width="45" height="36">레몬 소스</span>
+          </label>
+          <label class="recipe-option">
+            <input type="checkbox" name="ingredient" id="ingredient-cream-sauce">
+            <span class="recipe-pill"><img src="assets/recipe/07-cream-sauce.png" alt="" width="45" height="36">크림 소스</span>
+          </label>
+        </fieldset>
+        <label class="recipe-start">
+          <input type="checkbox" id="recipe-start">
+          <span class="recipe-start-label">조리 시작</span>
+          <span class="recipe-retry-label">다시 고르기</span>
+        </label>
+      </div>
+
+      <!-- 선택한 재료만 조리대의 오른쪽에 나타나요. -->
+      <div class="recipe-stage">
+        <img class="recipe-counter" src="assets/recipe/cat-and-counter.png" alt="나무 조리대 뒤에서 기다리는 고양이 셰프" width="1453" height="834">
+        <!-- 같은 위치에 표정 이미지의 눈과 입 부분만 겹쳐 보여줘요. -->
+        <img class="recipe-counter recipe-counter--complete" src="assets/recipe/cat-complete.png" alt="" width="1453" height="834">
+        <img class="recipe-counter recipe-counter--incomplete" src="assets/recipe/cat-incomplete.png" alt="" width="1453" height="834">
+        <div class="recipe-tray" aria-label="선택한 재료">
+          <img class="recipe-ingredient recipe-ingredient--rice" src="assets/recipe/01-rice.png" alt="밥">
+          <img class="recipe-ingredient recipe-ingredient--noodles" src="assets/recipe/02-noodles.png" alt="면">
+          <img class="recipe-ingredient recipe-ingredient--salmon" src="assets/recipe/03-salmon.png" alt="연어">
+          <img class="recipe-ingredient recipe-ingredient--vegetables" src="assets/recipe/04-vegetables.png" alt="야채">
+          <img class="recipe-ingredient recipe-ingredient--wasabi" src="assets/recipe/05-wasabi.png" alt="와사비">
+          <img class="recipe-ingredient recipe-ingredient--lemon-sauce" src="assets/recipe/06-lemon-sauce.png" alt="레몬 소스">
+          <img class="recipe-ingredient recipe-ingredient--cream-sauce" src="assets/recipe/07-cream-sauce.png" alt="크림 소스">
+        </div>
+        <!-- 조리 시작 후 조합이 정확히 일치한 요리만 조리대 위에 보여줘요. -->
+        <div class="recipe-outcome" aria-live="polite">
+          <figure class="recipe-result recipe-result--sushi">
+            <img src="assets/menu-food/03-sushi.png" alt="" width="494" height="346">
+            <figcaption class="recipe-speech">연어 초밥 완성했어요!</figcaption>
+          </figure>
+          <figure class="recipe-result recipe-result--rice-bowl">
+            <img src="assets/menu-food/05-rice-bowl.png" alt="" width="494" height="346">
+            <figcaption class="recipe-speech">연어 덮밥 완성했어요!</figcaption>
+          </figure>
+          <figure class="recipe-result recipe-result--steak">
+            <img src="assets/menu-food/01-steak.png" alt="" width="494" height="346">
+            <figcaption class="recipe-speech">연어 스테이크 완성했어요!</figcaption>
+          </figure>
+          <figure class="recipe-result recipe-result--pasta">
+            <img src="assets/menu-food/04-pasta.png" alt="" width="494" height="346">
+            <figcaption class="recipe-speech">연어 파스타 완성했어요!</figcaption>
+          </figure>
+          <figure class="recipe-result recipe-result--salad">
+            <img src="assets/menu-food/02-salad.png" alt="" width="494" height="346">
+            <figcaption class="recipe-speech">연어 샐러드 완성했어요!</figcaption>
+          </figure>
+          <p class="recipe-speech recipe-status recipe-status--empty">어떤 재료부터 골라볼까요?</p>
+          <!-- 잘못된 조합에는 실패한 요리와 고양이의 말풍선을 보여줘요. -->
+          <figure class="recipe-result recipe-status recipe-status--invalid">
+            <img src="assets/recipe/failed-dish.png" alt="보라색과 초록색이 뒤섞인 이상한 요리" width="494" height="346">
+            <figcaption class="recipe-speech">이건 못 먹을거같아...</figcaption>
+          </figure>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
