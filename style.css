@@ -724,7 +724,8 @@ body:has(.dish-panel:target) {
   color: #000;
   visibility: hidden;
   pointer-events: none;
-  interactivity: inert;
+  --panel-interactivity: inert;
+  interactivity: var(--panel-interactivity);
   transform: translateX(100%);
   transition: transform 320ms ease-in-out, visibility 320ms;
 }
@@ -742,14 +743,8 @@ body:has(.dish-panel:target) {
   z-index: 1;
   visibility: visible;
   pointer-events: auto;
-  interactivity: auto;
+  --panel-interactivity: auto;
   transform: translateX(0);
-}
-
-@supports not (interactivity: inert) {
-  .dish-panel:not(:target) a {
-    visibility: hidden;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -874,11 +869,12 @@ body:has(.dish-panel:target) {
 /* 모달 반응형 start */
 @supports (zoom: calc(2px / 1px)) {
   .dish-carousel {
-    zoom: min(
+    --dish-zoom: min(
       1,
       calc((100vw - 2 * var(--dish-modal-gutter)) / var(--dish-panel-width)),
       calc((100dvh - 2 * var(--dish-modal-gutter)) / var(--dish-panel-height))
     );
+    zoom: var(--dish-zoom);
   }
 }
 
