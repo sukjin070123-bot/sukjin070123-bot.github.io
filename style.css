@@ -701,15 +701,20 @@ body:has(.dish-panel:target) {
 
 /* 메뉴 이미지 슬라이드 start */
 .dish-carousel {
-  --dish-panel-width: 763px;
-  --dish-panel-height: 861px;
-  --dish-panel-radius: 30px;
+  --dish-panel-width: 763;
+  --dish-panel-height: 861;
+  --dish-unit: min(
+    1px,
+    calc((100vw - 2 * var(--dish-modal-gutter)) / var(--dish-panel-width)),
+    calc((100dvh - 2 * var(--dish-modal-gutter)) / var(--dish-panel-height))
+  );
+  --dish-panel-radius: calc(30 * var(--dish-unit));
   position: relative;
   display: grid;
   flex: none;
   grid-template-columns: 100%;
   align-items: center;
-  width: var(--dish-panel-width);
+  width: calc(var(--dish-panel-width) * var(--dish-unit));
   overflow: clip;
   border-radius: var(--dish-panel-radius);
 }
@@ -718,14 +723,12 @@ body:has(.dish-panel:target) {
   position: relative;
   grid-area: 1 / 1;
   width: 100%;
-  padding: 40px 30px 80px;
+  padding: calc(40 * var(--dish-unit)) calc(30 * var(--dish-unit)) calc(80 * var(--dish-unit));
   border-radius: var(--dish-panel-radius);
   background: #fff;
   color: #000;
   visibility: hidden;
   pointer-events: none;
-  --panel-interactivity: inert;
-  interactivity: var(--panel-interactivity);
   transform: translateX(100%);
   transition: transform 320ms ease-in-out, visibility 320ms;
 }
@@ -743,8 +746,11 @@ body:has(.dish-panel:target) {
   z-index: 1;
   visibility: visible;
   pointer-events: auto;
-  --panel-interactivity: auto;
   transform: translateX(0);
+}
+
+.dish-panel:not(:target) a {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -757,22 +763,22 @@ body:has(.dish-panel:target) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 40px;
-  padding-inline: 10px;
-  margin-bottom: 20px;
+  gap: calc(40 * var(--dish-unit));
+  padding-inline: calc(10 * var(--dish-unit));
+  margin-bottom: calc(20 * var(--dish-unit));
 }
 
 .dish-panel h2 {
-  font: 700 48px / 1 "Footer Pretendard", Pretendard, sans-serif;
+  font: 700 calc(48 * var(--dish-unit)) / 1 "Footer Pretendard", Pretendard, sans-serif;
   letter-spacing: -.02em;
 }
 
 .dish-close {
   position: relative;
   display: grid;
-  flex: 0 0 59px;
-  width: 59px;
-  height: 59px;
+  flex: 0 0 calc(59 * var(--dish-unit));
+  width: calc(59 * var(--dish-unit));
+  height: calc(59 * var(--dish-unit));
   place-items: center;
   border-radius: 50%;
   background: radial-gradient(circle closest-side, #ff5900 calc(55 / 59 * 100%), transparent 94%);
@@ -780,8 +786,8 @@ body:has(.dish-panel:target) {
 
 .dish-close::before, .dish-close::after {
   grid-area: 1 / 1;
-  width: 33px;
-  height: 5.5px;
+  width: calc(33 * var(--dish-unit));
+  height: calc(5.5 * var(--dish-unit));
   background: #fff;
   content: "";
 }
@@ -797,7 +803,7 @@ body:has(.dish-panel:target) {
 .dish-panel img {
   width: 100%;
   aspect-ratio: 703 / 534.41;
-  border-radius: 30px;
+  border-radius: var(--dish-panel-radius);
   background: #fcf4eb;
   object-fit: cover;
 }
@@ -810,7 +816,7 @@ body:has(.dish-panel:target) {
   position: absolute;
   top: 50%;
   display: grid;
-  width: 60px;
+  width: calc(60 * var(--dish-unit));
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
@@ -823,12 +829,12 @@ body:has(.dish-panel:target) {
   width: 29%;
   aspect-ratio: 1;
   border: solid currentColor;
-  border-width: 0 4px 4px 0;
+  border-width: 0 calc(4 * var(--dish-unit)) calc(4 * var(--dish-unit)) 0;
   content: "";
 }
 
 .dish-slide-arrow--previous {
-  left: 14px;
+  left: calc(14 * var(--dish-unit));
 }
 
 .dish-slide-arrow--previous::after {
@@ -836,7 +842,7 @@ body:has(.dish-panel:target) {
 }
 
 .dish-slide-arrow--next {
-  right: 14px;
+  right: calc(14 * var(--dish-unit));
 }
 
 .dish-slide-arrow--next::after {
@@ -849,13 +855,13 @@ body:has(.dish-panel:target) {
 
 @media (max-width: 650px), (max-height: 600px) {
   .dish-slide-arrow {
-    width: 92px;
+    width: calc(92 * var(--dish-unit));
   }
 }
 
 .dish-panel p {
-  margin-top: 50px;
-  font-size: 24px;
+  margin-top: calc(50 * var(--dish-unit));
+  font-size: calc(24 * var(--dish-unit));
   line-height: 1.6;
   letter-spacing: -.02em;
 }
@@ -867,49 +873,21 @@ body:has(.dish-panel:target) {
 /* 메뉴 이미지 슬라이드 end */
 
 /* 모달 반응형 start */
-@supports (zoom: calc(2px / 1px)) {
-  .dish-carousel {
-    --dish-zoom: min(
-      1,
-      calc((100vw - 2 * var(--dish-modal-gutter)) / var(--dish-panel-width)),
-      calc((100dvh - 2 * var(--dish-modal-gutter)) / var(--dish-panel-height))
-    );
-    zoom: var(--dish-zoom);
-  }
-}
-
-@supports not (zoom: calc(2px / 1px)) {
-  @media (max-width: 802px), (max-height: 900px) {
-    .dish-carousel {
-      zoom: 80%;
-    }
-  }
-
-  @media (max-width: 650px), (max-height: 730px) {
-    .dish-carousel {
-      zoom: 62%;
-    }
-  }
-
-  @media (max-width: 510px), (max-height: 575px) {
-    .dish-carousel {
-      zoom: 45%;
-    }
-  }
-
-  @media (max-width: 380px), (max-height: 430px) {
-    .dish-carousel {
-      zoom: 40%;
-    }
-  }
-}
-
 .home-page .menu-card[id] {
   scroll-margin-block: 24px;
 }
 
 .home-page:has(.dish-panel:target) > :is(.header, main, .footer) {
-  interactivity: inert;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-page:has(.dish-panel:target) > :is(.header, main, .footer) :is(a, button) {
+  visibility: hidden;
+}
+
+.home-page:has(.dish-panel:target) > :is(.header, main, .footer) a img {
+  visibility: visible;
 }
 
 /* 모달 반응형 end */
@@ -1309,43 +1287,45 @@ body:has(.dish-panel:target) {
 
 /* 내비게이션 애니메이션 start */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (transition-behavior: allow-discrete) {
-    .site-drawer, .site-drawer::backdrop {
-      --drawer-slide-duration: 320ms;
-    }
+  .site-drawer, .site-drawer::backdrop {
+    --drawer-slide-duration: 320ms;
+    --drawer-slide-easing: cubic-bezier(.22, .75, .26, 1);
+    --drawer-visibility-transition:
+      display var(--drawer-slide-duration) allow-discrete,
+      overlay var(--drawer-slide-duration) allow-discrete;
+  }
 
-    .site-drawer {
+  .site-drawer {
+    transform: translateX(100%);
+    transition:
+      transform var(--drawer-slide-duration) var(--drawer-slide-easing),
+      var(--drawer-visibility-transition);
+  }
+
+  .site-drawer:popover-open {
+    transform: translateX(0);
+    animation: drawer-slide-in var(--drawer-slide-duration) var(--drawer-slide-easing);
+  }
+
+  .site-drawer::backdrop {
+    opacity: 0;
+    transition: opacity var(--drawer-slide-duration) ease, var(--drawer-visibility-transition);
+  }
+
+  .site-drawer:popover-open::backdrop {
+    opacity: 1;
+    animation: drawer-backdrop-in var(--drawer-slide-duration) ease;
+  }
+
+  @keyframes drawer-slide-in {
+    from {
       transform: translateX(100%);
-      transition:
-        transform var(--drawer-slide-duration) cubic-bezier(.22, .75, .26, 1),
-        display var(--drawer-slide-duration) allow-discrete,
-        overlay var(--drawer-slide-duration) allow-discrete;
     }
+  }
 
-    .site-drawer:popover-open {
-      transform: translateX(0);
-    }
-
-    .site-drawer::backdrop {
+  @keyframes drawer-backdrop-in {
+    from {
       opacity: 0;
-      transition:
-        opacity var(--drawer-slide-duration) ease,
-        display var(--drawer-slide-duration) allow-discrete,
-        overlay var(--drawer-slide-duration) allow-discrete;
-    }
-
-    .site-drawer:popover-open::backdrop {
-      opacity: 1;
-    }
-
-    @starting-style {
-      .site-drawer:popover-open {
-        transform: translateX(100%);
-      }
-
-      .site-drawer:popover-open::backdrop {
-        opacity: 0;
-      }
     }
   }
 }
@@ -1739,7 +1719,16 @@ html:has(.why-image-modal:target) {
 }
 
 .why-page:has(.why-image-modal:target) > :is(.header, .why-main, .footer) {
-  interactivity: inert;
+  pointer-events: none;
+  user-select: none;
+}
+
+.why-page:has(.why-image-modal:target) > :is(.header, .why-main, .footer) :is(a, button) {
+  visibility: hidden;
+}
+
+.why-page:has(.why-image-modal:target) > :is(.header, .why-main, .footer) a img {
+  visibility: visible;
 }
 
 .why-image-backdrop {
@@ -1871,15 +1860,15 @@ html:has(.why-image-modal:target) {
 }
 
 .recipe-main {
+  --recipe-min-height: 520px;
   width: 100%;
   height: 100svh;
-  min-height: 520px;
-  container-type: size;
+  min-height: var(--recipe-min-height);
 }
 
 .recipe-layout {
-  --recipe-width-unit: calc(100cqw / 1920);
-  --recipe-height-unit: calc(100cqh / 1080);
+  --recipe-width-unit: calc(100vw / 1920);
+  --recipe-height-unit: calc(max(100svh, var(--recipe-min-height)) / 1080);
   --recipe-unit: var(--recipe-width-unit);
   position: relative;
   width: 100%;
@@ -2007,6 +1996,8 @@ html:has(.why-image-modal:target) {
 /* 조리대와 재료 start */
 .recipe-stage {
   --recipe-food-bottom: calc(380 / 1080 * 100%);
+  --recipe-plate-bottom: var(--recipe-food-bottom);
+  --recipe-plate-center: calc(1337 * var(--recipe-unit));
   position: absolute;
   inset: 0;
 }
@@ -2064,6 +2055,31 @@ html:has(.why-image-modal:target) {
 .recipe-layout:has(#ingredient-cream-sauce:checked) .recipe-ingredient--cream-sauce {
   display: block;
 }
+
+/* 재료 착지 start */
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-ingredient {
+    animation: recipe-ingredient-land 260ms ease-out both;
+  }
+
+  @keyframes recipe-ingredient-land {
+    0% {
+      opacity: 0;
+      transform: translateY(min(-10px, calc(-28 * var(--recipe-unit)))) scale(94%);
+    }
+
+    72% {
+      opacity: 1;
+      transform: scale(104%, 94%);
+    }
+
+    100% {
+      transform: none;
+    }
+  }
+}
+
+/* 재료 착지 end */
 
 /* 조리대와 재료 end */
 
@@ -2123,8 +2139,8 @@ html:has(.why-image-modal:target) {
 
 .recipe-result img {
   position: absolute;
-  left: calc(1337 * var(--recipe-unit));
-  bottom: var(--recipe-food-bottom);
+  left: var(--recipe-plate-center);
+  bottom: var(--recipe-plate-bottom);
   width: calc(306 * var(--recipe-unit));
   height: auto;
   border-radius: calc(20 * var(--recipe-unit));
@@ -2221,6 +2237,69 @@ html:has(.why-image-modal:target) {
     }
   }
 }
+
+/* 완성 도장 start */
+.recipe-success-stamp {
+  position: absolute;
+  top: calc(100% - var(--recipe-plate-bottom) + max(12px, calc(39 * var(--recipe-unit))));
+  left: var(--recipe-plate-center);
+  display: flex;
+  align-items: center;
+  gap: max(6px, calc(12 * var(--recipe-unit)));
+  padding: max(5px, calc(9 * var(--recipe-unit))) max(9px, calc(17 * var(--recipe-unit)));
+  border: max(1px, calc(2 * var(--recipe-unit))) solid currentColor;
+  border-radius: max(6px, calc(10 * var(--recipe-unit)));
+  background: #fff0dd;
+  color: #933917;
+  font-size: max(10px, calc(14 * var(--recipe-unit)));
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.recipe-success-stamp::before {
+  flex: none;
+  width: max(20px, calc(37 * var(--recipe-unit)));
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse, currentColor 60%, transparent 68%) left 40% / 24% 34% no-repeat,
+    radial-gradient(ellipse, currentColor 60%, transparent 68%) 32% 5% / 27% 36% no-repeat,
+    radial-gradient(ellipse, currentColor 60%, transparent 68%) 68% 5% / 27% 36% no-repeat,
+    radial-gradient(ellipse, currentColor 60%, transparent 68%) right 40% / 24% 34% no-repeat,
+    radial-gradient(ellipse, currentColor 64%, transparent 72%) center bottom / 67% 59% no-repeat;
+  content: "";
+}
+
+.recipe-success-stamp strong {
+  display: block;
+  margin-top: max(1px, calc(3 * var(--recipe-unit)));
+  font-size: max(12px, calc(20 * var(--recipe-unit)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-success-stamp {
+    animation: recipe-stamp-press 260ms ease-out 480ms both;
+  }
+
+  @keyframes recipe-stamp-press {
+    0% {
+      opacity: 0;
+      scale: 128%;
+    }
+
+    64% {
+      opacity: 1;
+      scale: 95%;
+    }
+
+    100% {
+      scale: 100%;
+    }
+  }
+}
+
+/* 완성 도장 end */
 
 /* 조리 결과와 애니메이션 end */
 
@@ -2437,7 +2516,6 @@ html:has(.why-image-modal:target) {
 .recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-options {
   opacity: 50%;
   pointer-events: none;
-  interactivity: inert;
 }
 
 .recipe-layout:not(:has(.recipe-guide-target:target)) .recipe-options input,
@@ -2461,7 +2539,6 @@ html:has(.why-image-modal:target) {
     height: auto;
     min-height: 100svh;
     margin-top: 0;
-    container-type: inline-size;
   }
 
   .recipe-layout {
@@ -2507,10 +2584,13 @@ html:has(.why-image-modal:target) {
   }
 
   .recipe-stage {
+    --recipe-counter-edge: min(calc(106 / 1655 * 100vw), calc(106 / 950 * 100%));
+    --recipe-food-bottom: calc(50% - var(--recipe-counter-edge));
+    --recipe-plate-center: 73%;
     position: relative;
     inset: auto;
     flex: 1 0 auto;
-    min-height: clamp(220px, 60cqw, 560px);
+    min-height: clamp(220px, 60vw, 560px);
   }
 
   .recipe-counter {
@@ -2521,7 +2601,6 @@ html:has(.why-image-modal:target) {
 
   .recipe-tray {
     left: 56%;
-    bottom: 31%;
     width: 35%;
   }
 
@@ -2530,9 +2609,11 @@ html:has(.why-image-modal:target) {
   }
 
   .recipe-result img {
-    left: 73%;
-    bottom: 29%;
     width: 26%;
+  }
+
+  .recipe-status--invalid > img {
+    bottom: 29%;
   }
 
   .recipe-speech {
