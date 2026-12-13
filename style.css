@@ -1498,6 +1498,18 @@ html:has(.site-drawer:popover-open) {
   line-height: 1;
 }
 
+.why-banner-link {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(12 * var(--why-unit));
+}
+
+@media (hover: hover) {
+  .why-banner-link .why-picture-hover {
+    background: rgb(0 0 0 / 35%);
+  }
+}
+
 .why-banner {
   width: 100%;
   aspect-ratio: 1680 / 807;
@@ -1696,21 +1708,30 @@ html:has(.site-drawer:popover-open) {
 
 /* 스토리 페이지 이미지 end */
 
-/* 스토리 페이지 이미지 모달 start */
-.why-image-modal {
-  --why-modal-gutter: clamp(12px, 3vw, 32px);
-  --why-panel-padding: clamp(12px, 2vw, 24px);
-  --why-panel-gap: clamp(8px, 1vw, 16px);
-  --why-close-size: clamp(44px, 4vw, 59px);
+/* 스토리 모달 start */
+.why-image-viewer {
+  --why-modal-gutter: clamp(10px, 2vw, 28px);
+  --why-panel-padding: clamp(10px, 2vw, 24px);
+  --why-panel-gap: clamp(8px, 1vw, 14px);
+  --why-panel-radius: clamp(14px, 2vw, 30px);
+  --why-story-button-height: 44px;
+  --why-story-button-padding: clamp(12px, 1.8vw, 22px);
+  --why-story-caption-height: 44px;
+  --why-story-chrome-height: calc(
+    2 * var(--why-modal-gutter) + 2 * var(--why-panel-padding) + 3 * var(--why-panel-gap)
+    + 2 * var(--why-story-button-height) + var(--why-story-caption-height)
+  );
+  --why-story-image-height: calc(100dvh - var(--why-story-chrome-height));
   position: fixed;
   inset: 0;
   z-index: 10;
   display: none;
   place-items: center;
   padding: var(--why-modal-gutter);
+  overscroll-behavior: none;
 }
 
-.why-image-modal:target {
+.why-image-viewer:has(.why-image-modal:target) {
   display: grid;
 }
 
@@ -1734,42 +1755,291 @@ html:has(.why-image-modal:target) {
 .why-image-backdrop {
   position: absolute;
   inset: 0;
+  display: none;
   background: rgb(0 0 0 / 40%);
   backdrop-filter: blur(20px);
 }
 
-.why-image-panel {
-  --why-panel-radius: clamp(16px, 3vw, 30px);
+.why-image-viewer:has(#why-image-01:target) > [href="#why-picture-01"],
+.why-image-viewer:has(#why-image-02:target) > [href="#why-picture-02"],
+.why-image-viewer:has(#why-image-03:target) > [href="#why-picture-03"],
+.why-image-viewer:has(#why-image-04-a:target) > [href="#why-picture-04-a"],
+.why-image-viewer:has(#why-image-04-b:target) > [href="#why-picture-04-b"],
+.why-image-viewer:has(#why-image-04-c:target) > [href="#why-picture-04-c"],
+.why-image-viewer:has(#why-image-05:target) > [href="#why-picture-05"] {
+  display: block;
+}
+
+/* 스토리 모달 end */
+
+/* 스토리 슬라이드 start */
+.why-image-carousel {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--why-panel-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 1240px, calc(2 * var(--why-story-image-height) + 2 * var(--why-panel-padding)));
+  overflow: clip;
+  border-radius: var(--why-panel-radius);
+}
+
+.why-image-modal {
+  position: relative;
+  grid-area: 1 / 1;
   min-width: 0;
-  max-width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(100%);
+}
+
+.why-image-modal:has(~ .why-image-modal:target) {
+  transform: translateX(-100%);
+}
+
+.why-image-modal:target {
+  z-index: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.why-image-modal:not(:target) a {
+  visibility: hidden;
+}
+
+.why-image-panel {
+  display: grid;
+  gap: var(--why-panel-gap);
+  height: 100%;
   padding: var(--why-panel-padding);
   border-radius: var(--why-panel-radius);
   background: #fff;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+.why-story-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 16px);
+}
+
+.why-story-step {
+  flex: none;
+  padding: 4px clamp(7px, 1vw, 12px);
+  border-radius: 999px;
+  background: #ffe3d2;
+  color: #78341e;
+  font-size: clamp(12px, 1.2vw, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.why-story-heading h2 {
+  font-size: clamp(17px, 2.4vw, 32px);
+  line-height: 1.15;
+  word-break: keep-all;
 }
 
 .why-image-close {
   display: grid;
-  width: var(--why-close-size);
-  aspect-ratio: 1;
+  flex: 0 0 var(--why-story-button-height);
+  width: var(--why-story-button-height);
+  height: var(--why-story-button-height);
+  margin-left: auto;
   place-items: center;
   border-radius: 50%;
   background: #ff5900;
 }
 
+.why-image-close img {
+  width: 26px;
+  height: 26px;
+}
+
+.why-story-frame {
+  position: relative;
+  aspect-ratio: 1774 / 887;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: max(8px, calc(var(--why-panel-radius) - 4px));
+  background: #fff0e2;
+}
+
 .why-image-full {
-  width: auto;
-  height: auto;
-  max-height: calc(100dvh - 2 * var(--why-modal-gutter) - 2 * var(--why-panel-padding) - var(--why-close-size) - var(--why-panel-gap));
-  border-radius: var(--why-panel-radius);
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-/* 스토리 페이지 이미지 모달 end */
+.why-story-caption {
+  padding-inline: var(--why-story-button-padding);
+  min-height: var(--why-story-caption-height);
+  font-size: clamp(14px, 1.45vw, 18px);
+  line-height: 22px;
+  word-break: keep-all;
+}
+
+.why-story-controls {
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.why-story-controls a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--why-story-button-height);
+  padding: 4px var(--why-story-button-padding);
+  border-radius: 999px;
+  background: #ff5900;
+  color: #191511;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.why-story-controls .why-story-prev {
+  background: #ffe3d2;
+}
+
+.why-story-next, .why-story-cook {
+  margin-left: auto;
+}
+
+.why-story-controls a:is(:hover, :focus-visible),
+.why-image-close:is(:hover, :focus-visible) {
+  background: #933917;
+  color: #fff;
+}
+
+@media (max-height: 380px) {
+  .why-image-viewer {
+    --why-modal-gutter: 8px;
+    --why-panel-padding: 10px;
+    --why-panel-gap: 6px;
+    --why-story-caption-height: 40px;
+  }
+
+  .why-story-caption {
+    line-height: 20px;
+  }
+}
+
+/* 스토리 슬라이드 end */
+
+/* 장면 효과 start */
+.why-story-smoke, .why-story-sizzle, .why-story-sparkle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.why-story-smoke {
+  inset: -32% -35%;
+  background:
+    radial-gradient(ellipse at 72% 72%, #ffe3cd 12%, #ffbd9f 33%, transparent 62%),
+    radial-gradient(ellipse at 35% 55%, #fff1df 10%, #ffd1b4 34%, transparent 66%),
+    radial-gradient(ellipse at 56% 32%, #fff2df 11%, transparent 63%);
+  mask-image: radial-gradient(ellipse at center, #000 47%, transparent 75%);
+}
+
+.why-story-sizzle {
+  top: 43%;
+  left: 55%;
+  display: flex;
+  gap: 4px;
+  color: #ae431f;
+}
+
+.why-story-sizzle::before, .why-story-sizzle::after {
+  width: clamp(6px, 1.1vw, 15px);
+  aspect-ratio: 1;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  content: "";
+}
+
+.why-story-sizzle::after {
+  margin-top: -5px;
+}
+
+.why-story-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.why-story-sparkle {
+  color: #ffdd65;
+  text-shadow: 0 1px 3px #78341e, 0 0 12px #ff941f;
+  font-size: clamp(20px, 4vw, 60px);
+  line-height: 1;
+}
+
+.why-story-sparkle:nth-child(1) { top: 51%; left: 17%; --why-star-delay: 220ms; }
+.why-story-sparkle:nth-child(2) { top: 25%; left: 31%; --why-star-delay: 330ms; }
+.why-story-sparkle:nth-child(3) { top: 40%; left: 46%; --why-star-delay: 410ms; }
+.why-story-sparkle:nth-child(4) { top: 54%; left: 62%; --why-star-delay: 520ms; }
+.why-story-sparkle:nth-child(5) { top: 30%; left: 81%; --why-star-delay: 620ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .why-image-modal {
+    transition: transform 320ms ease-in-out, visibility 320ms;
+  }
+
+  .why-image-modal:target .why-story-smoke {
+    animation: why-story-smoke-rise 1300ms ease-out 160ms both;
+  }
+
+  .why-image-modal:target .why-story-sizzle {
+    animation: why-story-accent-rise 620ms ease-out 240ms both;
+  }
+
+  .why-image-modal:target .why-story-sparkle {
+    animation: why-story-accent-rise 950ms ease-out var(--why-star-delay) both;
+  }
+
+  @keyframes why-story-smoke-rise {
+    0% {
+      opacity: 0;
+      transform: translate(16%, 24%) scale(62%);
+    }
+
+    32% {
+      opacity: 95%;
+    }
+
+    58% {
+      opacity: 78%;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(-22%, -36%) scale(134%);
+    }
+  }
+
+  @keyframes why-story-accent-rise {
+    0% {
+      opacity: 0;
+      transform: scale(72%);
+    }
+
+    28% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-70%) scale(112%);
+    }
+  }
+}
+
+/* 장면 효과 end */
 
 /* 스토리 푸터와 반응형 start */
 .why-page .footer {

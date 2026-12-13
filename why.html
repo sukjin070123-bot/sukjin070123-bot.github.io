@@ -60,11 +60,18 @@
   <main class="why-main wrap">
     <!-- 이야기 배너 start -->
     <h1 class="why-title" lang="en">Why cat cooks salmon?</h1>
-    <img class="why-banner" src="assets/why/banner.png" alt="연어를 굽는 고양이 주방장 고맘미">
+    <div class="why-banner-link">
+      <a class="why-picture-link" href="#why-image-01" aria-haspopup="dialog" aria-label="View More — 첫 장면부터 이야기 보기">
+      <img class="why-banner" src="assets/why/banner.png" alt="연어를 굽는 고양이 주방장 고먐미">
+        <span class="why-picture-hover" aria-hidden="true">
+          <span>View More</span>
+        </span>
+      </a>
+    </div>
     <!-- 이야기 배너 end -->
 
     <!-- 이야기 장면 start -->
-    <section class="why-story" aria-label="고맘미 셰프 이야기">
+    <section class="why-story" aria-label="고먐미 셰프 이야기">
       <!-- 연어를 태운 요리사 start -->
       <article class="why-scene" aria-labelledby="scene-01">
         <span class="why-number">01</span>
@@ -91,11 +98,11 @@
       <!-- 마지막 연어 한 조각 start -->
       <article class="why-scene" aria-labelledby="scene-02">
         <span class="why-number">02</span>
-        <h2 id="scene-02" class="why-scene-title" lang="en">At The Moment<br>Magic Occurred</h2>
+        <h2 id="scene-02" class="why-scene-title" lang="en">At The Moment<br> Magic Occurred</h2>
 
         <div class="why-copy">
           <h3>마지막 연어 한 조각</h3>
-          <p>식당 문을 닫고 고맘미는 마지막 연어를 팬에 올렸어요. “딱 한 조각만이라도 맛있게 굽고 싶다.” 그때 복숭아빛 연기가 주방을 가득 채웠어요.</p>
+          <p>식당 문을 닫고 고먐미는 마지막 연어를 팬에 올렸어요. “딱 한 조각만이라도 맛있게 굽고 싶다.” 그때 복숭아빛 연기가 주방을 가득 채웠어요.</p>
         </div>
 
         <div class="why-images">
@@ -123,8 +130,8 @@
 
         <div class="why-images">
           <figure class="why-picture">
-            <a class="why-picture-link" id="why-picture-03" href="#why-image-03" aria-haspopup="dialog" aria-label="고양이가 된 고맘미가 앞발을 내려다보는 모습 사진 크게 보기">
-              <img src="assets/why/scenes/03.png" alt="고양이가 된 고맘미가 앞발을 내려다보는 모습" loading="lazy">
+            <a class="why-picture-link" id="why-picture-03" href="#why-image-03" aria-haspopup="dialog" aria-label="고양이가 된 고먐미가 앞발을 내려다보는 모습 사진 크게 보기">
+              <img src="assets/why/scenes/03.png" alt="고양이가 된 고먐미가 앞발을 내려다보는 모습" loading="lazy">
               <span class="why-picture-hover" aria-hidden="true">
                 <span>view more</span>
               </span>
@@ -142,7 +149,7 @@
 
         <div class="why-copy">
           <h3>자르고, 뒤집고, 담고</h3>
-          <p>고먐미는 고양이가 되고 더 뛰어난 후각과 미각을 가지게 되었어요. 고맘미는 발판에 올라 연어를 고르게 써는 것부터 연습했어요. 지글거림이 잦아들 때 뒤집고, 노릇하게 익은 연어 옆에 레몬 한 조각을 올렸어요.</p>
+          <p>고먐미는 고양이가 되고 더 뛰어난 후각과 미각을 가지게 되었어요. 고먐미는 발판에 올라 연어를 고르게 써는 것부터 연습했어요. 지글거림이 잦아들 때 뒤집고, 노릇하게 익은 연어 옆에 레몬 한 조각을 올렸어요.</p>
         </div>
 
         <div class="why-images">
@@ -184,12 +191,12 @@
 
         <div class="why-copy">
           <h3>연어 한 접시 더요!</h3>
-          <p>다음 날, 손님이 빈 접시를 내밀며 연어를 한 접시 더 주문했어요. 고맘미는 귀에 걸린 모자를 고쳐 쓰고, 기분 좋게 다시 팬에 불을 올렸어요.</p>
+          <p>다음 날, 손님이 빈 접시를 내밀며 연어를 한 접시 더 주문했어요. 고먐미는 귀에 걸린 모자를 고쳐 쓰고, 기분 좋게 다시 팬에 불을 올렸어요.</p>
         </div>
 
         <div class="why-images">
           <figure class="why-picture">
-            <a class="why-picture-link" href="recipe.html" aria-label="레시피 페이지로 이동">
+            <a class="why-picture-link" id="why-picture-05" href="recipe.html" aria-label="레시피 페이지로 이동">
               <img src="assets/why/scenes/05.png" alt="빈 접시를 내밀며 연어를 더 주문하는 손님" loading="lazy">
               <span class="why-picture-hover" aria-hidden="true">
                 <span>요리하러 가기</span>
@@ -248,84 +255,259 @@
   </footer>
   <!-- 푸터 end -->
 
-  <!-- 장면 이미지 모달 start -->
-  <!-- 태운 연어 start -->
-  <div class="why-image-modal" id="why-image-01" role="dialog" aria-modal="true" aria-label="태운 연어 접시를 든 사람 요리사" tabindex="-1">
+  <!-- 스토리 모달 start -->
+  <div class="why-image-viewer">
     <a class="why-image-backdrop" href="#why-picture-01" tabindex="-1" aria-hidden="true"></a>
-
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-01" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/01.png" alt="태운 연어 접시를 든 사람 요리사" loading="lazy">
-    </div>
-  </div>
-  <!-- 태운 연어 end -->
-
-  <!-- 복숭아빛 연기 start -->
-  <div class="why-image-modal" id="why-image-02" role="dialog" aria-modal="true" aria-label="연어 팬에서 복숭아빛 연기가 피어나는 모습" tabindex="-1">
     <a class="why-image-backdrop" href="#why-picture-02" tabindex="-1" aria-hidden="true"></a>
-
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-02" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/02.png" alt="연어 팬에서 복숭아빛 연기가 피어나는 모습" loading="lazy">
-    </div>
-  </div>
-  <!-- 복숭아빛 연기 end -->
-
-  <!-- 고양이 앞발 start -->
-  <div class="why-image-modal" id="why-image-03" role="dialog" aria-modal="true" aria-label="고양이가 된 고맘미가 앞발을 내려다보는 모습" tabindex="-1">
     <a class="why-image-backdrop" href="#why-picture-03" tabindex="-1" aria-hidden="true"></a>
-
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-03" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/03.png" alt="고양이가 된 고맘미가 앞발을 내려다보는 모습" loading="lazy">
-    </div>
-  </div>
-  <!-- 고양이 앞발 end -->
-
-  <!-- 연어 썰기 start -->
-  <div class="why-image-modal" id="why-image-04-a" role="dialog" aria-modal="true" aria-label="연어 썰기" tabindex="-1">
     <a class="why-image-backdrop" href="#why-picture-04-a" tabindex="-1" aria-hidden="true"></a>
-
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-04-a" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/04-a.png" alt="연어 썰기" loading="lazy">
-    </div>
-  </div>
-  <!-- 연어 썰기 end -->
-
-  <!-- 연어 뒤집기 start -->
-  <div class="why-image-modal" id="why-image-04-b" role="dialog" aria-modal="true" aria-label="팬에서 연어 뒤집기" tabindex="-1">
     <a class="why-image-backdrop" href="#why-picture-04-b" tabindex="-1" aria-hidden="true"></a>
-
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-04-b" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/04-b.png" alt="팬에서 연어 뒤집기" loading="lazy">
-    </div>
-  </div>
-  <!-- 연어 뒤집기 end -->
-
-  <!-- 연어와 레몬 담기 start -->
-  <div class="why-image-modal" id="why-image-04-c" role="dialog" aria-modal="true" aria-label="구운 연어와 레몬 담기" tabindex="-1">
     <a class="why-image-backdrop" href="#why-picture-04-c" tabindex="-1" aria-hidden="true"></a>
+    <a class="why-image-backdrop" href="#why-picture-05" tabindex="-1" aria-hidden="true"></a>
 
-    <div class="why-image-panel">
-      <a class="why-image-close" href="#why-picture-04-c" aria-label="이미지 닫기">
-        <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
-      </a>
-      <img class="why-image-full" src="assets/why/scenes/04-c.png" alt="구운 연어와 레몬 담기" loading="lazy">
+    <!-- 스토리 슬라이드 start -->
+    <div class="why-image-carousel">
+
+      <!-- 태운 연어 start -->
+      <section class="why-image-modal" id="why-image-01" role="dialog" aria-modal="true" aria-labelledby="why-story-title-01" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">1 / 7</span>
+            <h2 id="why-story-title-01">오늘도 연어를 태웠어요</h2>
+            <a class="why-image-close" href="#why-picture-01" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/01.png" alt="태운 연어 접시를 든 사람 요리사" width="1774" height="887" loading="lazy">
+          </figure>
+
+          <p class="why-story-caption">원래 고먐미 셰프는 연어요리를 못해서 불을 조금만 세게 올려도 연어 겉이 새까맣게 탔어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-next" href="#why-image-02">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 태운 연어 end -->
+
+      <!-- 복숭아빛 연기 start -->
+      <section class="why-image-modal" id="why-image-02" role="dialog" aria-modal="true" aria-labelledby="why-story-title-02" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">2 / 7</span>
+            <h2 id="why-story-title-02">마지막 연어 한 조각</h2>
+            <a class="why-image-close" href="#why-picture-02" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/02.png" alt="연어 팬에서 복숭아빛 연기가 피어나는 모습" width="1774" height="887" loading="lazy">
+          </figure>
+
+          <p class="why-story-caption">그렇게 계속해서 도전과 실패를 반복하던 날 마지막 연어를 팬에 올리자 복숭아빛 연기가 피어올랐어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-01">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-next" href="#why-image-03">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 복숭아빛 연기 end -->
+
+      <!-- 고양이 앞발 start -->
+      <section class="why-image-modal" id="why-image-03" role="dialog" aria-modal="true" aria-labelledby="why-story-title-03" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">3 / 7</span>
+            <h2 id="why-story-title-03">모자 아래로 귀가 쏙</h2>
+            <a class="why-image-close" href="#why-picture-03" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/03.png" alt="고양이가 된 고먐미가 앞발을 내려다보는 모습" width="1774" height="887" loading="lazy">
+            <span class="why-story-smoke" aria-hidden="true"></span>
+          </figure>
+
+          <p class="why-story-caption">연기가 걷히자 고먐미의 손이 까만 앞발로 변했어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-02">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-next" href="#why-image-04-a">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 고양이 앞발 end -->
+
+      <!-- 연어 썰기 start -->
+      <section class="why-image-modal" id="why-image-04-a" role="dialog" aria-modal="true" aria-labelledby="why-story-title-04-a" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">4 / 7</span>
+            <h2 id="why-story-title-04-a">자르고</h2>
+            <a class="why-image-close" href="#why-picture-04-a" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/04-a.png" alt="고양이 셰프가 연어를 써는 모습" width="1774" height="887" loading="lazy">
+          </figure>
+
+          <p class="why-story-caption">당황스러웠지만 고먐미씨는 전엔 가지지못했던 미각과 후각을 얻었어요. 바로 고먐미는 발판에 올라 연어를 고르게 써는 법부터 연습했어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-03">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-next" href="#why-image-04-b">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 연어 썰기 end -->
+
+      <!-- 연어 뒤집기 start -->
+      <section class="why-image-modal" id="why-image-04-b" role="dialog" aria-modal="true" aria-labelledby="why-story-title-04-b" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">5 / 7</span>
+            <h2 id="why-story-title-04-b">뒤집고</h2>
+            <a class="why-image-close" href="#why-picture-04-b" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/04-b.png" alt="고양이 셰프가 팬으로 연어를 뒤집는 모습" width="1774" height="887" loading="lazy">
+            <span class="why-story-sizzle" aria-hidden="true"></span>
+          </figure>
+
+          <p class="why-story-caption">지글거리는 소리가 잦아들자 연어를 뒤집었어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-04-a">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-next" href="#why-image-04-c">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 연어 뒤집기 end -->
+
+      <!-- 연어 담기 start -->
+      <section class="why-image-modal" id="why-image-04-c" role="dialog" aria-modal="true" aria-labelledby="why-story-title-04-c" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">6 / 7</span>
+            <h2 id="why-story-title-04-c">담고</h2>
+            <a class="why-image-close" href="#why-picture-04-c" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/04-c.png" alt="고양이 셰프가 구운 연어와 레몬을 접시에 담는 모습" width="1774" height="887" loading="lazy">
+          </figure>
+
+          <p class="why-story-caption">노릇하게 익은 연어를 담고 레몬 한 조각을 얹었어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-04-b">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-next" href="#why-image-05">
+              다음 <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 연어 담기 end -->
+
+      <!-- 연어 한 접시 더 start -->
+      <section class="why-image-modal" id="why-image-05" role="dialog" aria-modal="true" aria-labelledby="why-story-title-05" tabindex="-1">
+
+        <div class="why-image-panel">
+
+          <header class="why-story-heading">
+            <span class="why-story-step">7 / 7</span>
+            <h2 id="why-story-title-05">연어 한 접시 더요!</h2>
+            <a class="why-image-close" href="#why-picture-05" aria-label="스토리 닫기">
+              <img src="assets/shared/navigation/close.svg" alt="" width="30" height="30">
+            </a>
+          </header>
+
+          <figure class="why-story-frame">
+            <img class="why-image-full" src="assets/why/scenes/05.png" alt="빈 접시를 내밀며 연어를 더 주문하는 손님" width="1774" height="887" loading="lazy">
+            <span class="why-story-stars" aria-hidden="true">
+              <span class="why-story-sparkle">✦</span>
+              <span class="why-story-sparkle">✧</span>
+              <span class="why-story-sparkle">✦</span>
+              <span class="why-story-sparkle">✧</span>
+              <span class="why-story-sparkle">✦</span>
+            </span>
+          </figure>
+
+          <p class="why-story-caption">손님이 빈 접시를 내밀자 고먐미는 다시 팬에 불을 올렸어요.</p>
+
+          <nav class="why-story-controls" aria-label="스토리 장면 이동">
+            <a class="why-story-prev" href="#why-image-04-c">
+              <span aria-hidden="true">←</span> 이전
+            </a>
+            <a class="why-story-cook" href="recipe.html">
+              요리하러 가기 <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+
+        </div>
+
+      </section>
+      <!-- 연어 한 접시 더 end -->
+
     </div>
+    <!-- 스토리 슬라이드 end -->
   </div>
-  <!-- 연어와 레몬 담기 end -->
-  <!-- 장면 이미지 모달 end -->
+  <!-- 스토리 모달 end -->
 </body>
 </html>
