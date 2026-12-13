@@ -1,0 +1,2589 @@
+/* 공통 글꼴 start */
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Footer Baloo Da";
+  src: url("assets/fonts/BalooDa-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Footer Inter";
+  src: url("assets/fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Footer Pretendard";
+  src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* 공통 글꼴 end */
+
+/* 기본 스타일 start */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #191511;
+  background: #fff;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #862f1c;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrap {
+  width: 87.5%;
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+/* 기본 스타일 end */
+
+/* 헤더 start */
+.header {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: clamp(14px, 2.6vw, 50px);
+}
+
+.brand, nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 32px);
+  font-weight: 800;
+}
+
+.brand {
+  gap: 10px;
+  font-size: clamp(16px, 1.8vw, 34px);
+}
+
+.brand img {
+  width: clamp(28px, 3vw, 56px);
+}
+
+.navigation-toggle {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  width: 1em;
+  height: 1em;
+  font-size: clamp(37px, calc(50 * 100vw / 1920), 50px);
+  border-radius: 50%;
+  background: #ff5900;
+  cursor: pointer;
+}
+
+.navigation-toggle::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 25%;
+  width: 50%;
+  height: 8%;
+  border-radius: 999px;
+  background: #000;
+  box-shadow: 0 -.18em #000, 0 .18em #000;
+  pointer-events: none;
+}
+
+/* 헤더 end */
+
+/* 히어로 start */
+.home-page .hero {
+  position: relative;
+  display: flex;
+  align-items: end;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  aspect-ratio: auto;
+  padding: clamp(80px, 10vh, 120px) 0 clamp(24px, 4.5vw, 86px);
+  background: #fdd5aa url("assets/home/hero/poster.png") center / cover no-repeat;
+}
+
+.home-page .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .home-page .hero {
+    background-position: 23% center;
+  }
+
+  .home-page .hero-video {
+    object-position: 23% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-video {
+    display: none;
+  }
+}
+
+.hero-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(972 / 1680 * 100%) calc(548 / 1680 * 100%);
+  justify-content: space-between;
+  align-items: end;
+}
+
+h1, h2 {
+  font-size: clamp(24px, 3.05vw, 60px);
+  line-height: calc(113 / 100);
+  letter-spacing: calc(-3.5 * 1em / 100);
+}
+
+.hero p, .cook p {
+  font-size: clamp(14px, 1.18vw, 23px);
+}
+
+@media (min-width: 801px) and (hover: hover) {
+  .hero h1 {
+    white-space: nowrap;
+    font-size: min(2.85vw, 55px);
+  }
+
+  .hero .hero-intro {
+    font-size: min(1.16vw, 22.3px);
+  }
+
+  .hero-intro span {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+.hero-links {
+  margin-top: clamp(12px, 2.6vw, 50px);
+}
+
+/* 히어로 end */
+
+/* 공통 버튼 start */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: .55em 1.05em;
+  border-radius: 999px;
+  background: #eee;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: color 180ms, background-color 180ms;
+}
+
+.pill span {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background: #d8d8d8;
+  transition: transform 180ms, background-color 180ms;
+}
+
+.pill:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #000;
+}
+
+.pill:is(:hover, :focus-visible) span {
+  background: #ff5900;
+  transform: rotate(-90deg);
+}
+
+/* 공통 버튼 end */
+
+/* 헤더 구분선 start */
+.header > nav > a:first-child {
+  border-right: 1px solid #191511;
+  padding-right: clamp(10px, 2vw, 32px);
+}
+
+.cook .pill {
+  min-width: min(100%, 16.67vw);
+}
+
+/* 헤더 구분선 end */
+
+/* 달리는 고양이 start */
+.swipe {
+  overflow: hidden;
+  margin-block: clamp(32px, 6vw, 115px) clamp(30px, 5vw, 96px);
+}
+
+.swipe-track {
+  display: flex;
+  width: max-content;
+  animation: slide 30s linear infinite;
+}
+
+.swipe-group {
+  display: flex;
+  gap: 1vw;
+  padding-right: 1vw;
+}
+
+.swipe-group img {
+  width: max(calc(100vw / 12), clamp(98px, 10.78vw, 207px));
+  height: auto;
+  border-radius: 14px;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 달리는 고양이 end */
+
+/* 메뉴 카드 start */
+.menu h2 {
+  text-align: center;
+  margin-bottom: clamp(22px, 3.1vw, 60px);
+}
+
+.menu-cards {
+  display: flex;
+  gap: clamp(7px, 1.04vw, 20px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(300px, 30vw, 592px);
+  padding: clamp(12px, 1vw, 25px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fffaf6;
+  transition: flex-basis 320ms ease;
+}
+
+.menu-number {
+  font-size: clamp(12px, 1.05vw, 20px);
+}
+
+.menu-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .58;
+  transition: opacity 320ms ease, transform 320ms ease;
+  pointer-events: none;
+}
+
+.menu-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 55%, #fff);
+  transition: opacity 320ms ease;
+  content: "";
+  pointer-events: none;
+}
+
+.menu-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to top, #fff 0%, #ffffff00 100%);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  content: "";
+  pointer-events: none;
+}
+
+.menu-compact {
+  position: absolute;
+  bottom: clamp(12px, 1.3vw, 25px);
+  font-size: clamp(15px, 1.45vw, 28px);
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  transition: opacity 180ms ease;
+}
+
+.menu-detail {
+  position: absolute;
+  inset: auto clamp(12px, 1.3vw, 25px) clamp(12px, 1.3vw, 25px);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.menu-detail h3 {
+  font-size: clamp(15px, 1.45vw, 28px);
+}
+
+.menu-description {
+  font-size: clamp(13px, 1vw, 18px);
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin-top: .65em;
+}
+
+.menu-actions > * {
+  font-size: clamp(12px, .87vw, 16px);
+}
+
+.price {
+  padding: .5em .85em;
+  border-radius: 999px;
+  background: #eee;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 801px) and (hover: hover) {
+  .menu-card:is(:hover, :focus-within) {
+    flex-basis: calc(100% / 6);
+  }
+
+  .menu-card:is(:hover, :focus-within)::before {
+    opacity: 0;
+  }
+
+  .menu-card:is(:hover, :focus-within)::after {
+    opacity: 1;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover)::before {
+    opacity: 1;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover)::after {
+    opacity: 0;
+  }
+
+  .menu-card:is(:hover, :focus-within) .menu-image {
+    opacity: .83;
+    transform: scale(103.5%);
+  }
+
+  .menu-card:is(:hover, :focus-within) .menu-compact {
+    opacity: 0;
+  }
+
+  .menu-card:is(:hover, :focus-within) .menu-detail {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) {
+    flex-basis: 0;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-compact {
+    opacity: 1;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-image {
+    opacity: .58;
+    transform: none;
+  }
+
+  .menu-cards:has(.menu-card:hover) .menu-card:focus-within:not(:hover) .menu-detail {
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+
+/* 메뉴 카드 end */
+
+/* 요리 배너 start */
+.cook {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 1680 / 940;
+  margin-block: clamp(36px, 6vw, 115px);
+  padding: clamp(20px, 5.8vw, 112px);
+  background: #fff3e7 url("assets/home/banners/cook.png") center / cover no-repeat;
+  border-radius: 30px;
+}
+
+.cook-copy {
+  width: 39%;
+}
+
+.cook p {
+  margin-block: 12px clamp(12px, 2vw, 38px);
+}
+
+/* 요리 배너 end */
+
+/* 푸터 start */
+.footer {
+  background: #fff;
+  border-block: 1px solid #e8e8e8;
+  padding-block: clamp(24px, calc(60 * 100vw / 1920), 60px) clamp(24px, calc(40 * 100vw / 1920), 40px);
+  margin-bottom: clamp(20px, 5.89vw, 113px);
+}
+
+.footer-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: clamp(176px, 14vw, 269px);
+  max-width: 544px;
+}
+
+.footer-content {
+  color: #000;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+
+.footer-about .brand {
+  min-height: clamp(46px, 4.01vw, 77px);
+  gap: clamp(8px, calc(12 * 100vw / 1920), 12px);
+  font-family: "Footer Baloo Da", sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: calc(67 / 40);
+  letter-spacing: 0;
+}
+
+.footer-about .brand img {
+  width: auto;
+  height: clamp(46px, 4.01vw, 77px);
+}
+
+.footer-about p {
+  margin-top: 10px;
+}
+
+.footer-about small {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: "Footer Inter", sans-serif;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 0;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: calc(93 / 533 * 100%) minmax(0, 1fr);
+  column-gap: calc(120 / 533 * 100%);
+  width: calc(533 / 1680 * 100%);
+}
+
+.footer-columns h2 {
+  margin-bottom: clamp(18px, calc(40 * 100vw / 1920), 40px);
+  color: #898989;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.footer-columns nav, .footer-columns ul {
+  display: grid;
+  gap: clamp(10px, calc(20 * 100vw / 1920), 20px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-columns nav, .footer-contact strong {
+  font-weight: 500;
+}
+
+.footer-contact li {
+  overflow-wrap: anywhere;
+}
+
+.footer-contact span {
+  color: #898989;
+  font-weight: 400;
+}
+
+/* 푸터 end */
+
+/* 메인 페이지 반응형 start */
+@media (max-width: 800px), (hover: none) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  }
+
+  .menu-card {
+    height: auto;
+    min-height: 270px;
+  }
+
+  .menu-card .menu-image {
+    position: static;
+    height: auto;
+    aspect-ratio: 494 / 346;
+    object-fit: contain;
+    opacity: 1;
+  }
+
+  .menu-compact {
+    display: none;
+  }
+
+  .menu-cards .menu-card .menu-detail {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .menu-actions {
+    flex-wrap: wrap;
+  }
+
+  .footer-content {
+    flex-wrap: wrap;
+  }
+
+  .footer-about, .footer-columns {
+    flex: 1 1 100%;
+  }
+
+  .cook {
+    aspect-ratio: auto;
+    padding-top: 49vw;
+    background-size: 100% auto;
+    background-position: top center;
+  }
+
+  .cook-copy {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe {
+    overflow-x: auto;
+  }
+
+  .swipe-track {
+    animation: none;
+  }
+
+  .swipe-group:nth-child(2) {
+    display: none;
+  }
+
+  .pill, .pill span, .menu-card, .menu-card::before, .menu-card::after, .menu-image, .menu-compact, .menu-detail {
+    transition: none;
+  }
+}
+
+/* 메인 페이지 반응형 end */
+
+/* 메뉴 모달 start */
+.dish-modal {
+  --dish-modal-gutter: 20px;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--dish-modal-gutter);
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+.dish-modal:has(.dish-panel:target) {
+  display: flex;
+  overscroll-behavior: none;
+}
+
+.dish-backdrop {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(20px);
+}
+
+.dish-modal:has(#dish-steak:target) > [href="#card-steak"],
+.dish-modal:has(#dish-salad:target) > [href="#card-salad"],
+.dish-modal:has(#dish-sushi:target) > [href="#card-sushi"],
+.dish-modal:has(#dish-pasta:target) > [href="#card-pasta"],
+.dish-modal:has(#dish-rice-bowl:target) > [href="#card-rice-bowl"] {
+  display: block;
+}
+
+html:has(.dish-panel:target),
+body:has(.dish-panel:target) {
+  overflow: hidden;
+}
+
+/* 메뉴 모달 end */
+
+/* 메뉴 이미지 슬라이드 start */
+.dish-carousel {
+  --dish-panel-width: 763px;
+  --dish-panel-height: 861px;
+  --dish-panel-radius: 30px;
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 100%;
+  align-items: center;
+  width: var(--dish-panel-width);
+  overflow: clip;
+  border-radius: var(--dish-panel-radius);
+}
+
+.dish-panel {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  padding: 40px 30px 80px;
+  border-radius: var(--dish-panel-radius);
+  background: #fff;
+  color: #000;
+  visibility: hidden;
+  pointer-events: none;
+  interactivity: inert;
+  transform: translateX(100%);
+  transition: transform 320ms ease-in-out, visibility 320ms;
+}
+
+.dish-panel:has(~ .dish-panel:target),
+.dish-panel:first-child:target ~ .dish-panel:last-child {
+  transform: translateX(-100%);
+}
+
+.dish-panel:first-child:has(~ .dish-panel:last-child:target) {
+  transform: translateX(100%);
+}
+
+.dish-panel:target {
+  z-index: 1;
+  visibility: visible;
+  pointer-events: auto;
+  interactivity: auto;
+  transform: translateX(0);
+}
+
+@supports not (interactivity: inert) {
+  .dish-panel:not(:target) a {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dish-panel {
+    transition: none;
+  }
+}
+
+.dish-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding-inline: 10px;
+  margin-bottom: 20px;
+}
+
+.dish-panel h2 {
+  font: 700 48px / 1 "Footer Pretendard", Pretendard, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.dish-close {
+  position: relative;
+  display: grid;
+  flex: 0 0 59px;
+  width: 59px;
+  height: 59px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #ff5900 calc(55 / 59 * 100%), transparent 94%);
+}
+
+.dish-close::before, .dish-close::after {
+  grid-area: 1 / 1;
+  width: 33px;
+  height: 5.5px;
+  background: #fff;
+  content: "";
+}
+
+.dish-close::before {
+  transform: rotate(45deg);
+}
+
+.dish-close::after {
+  transform: rotate(-45deg);
+}
+
+.dish-panel img {
+  width: 100%;
+  aspect-ratio: 703 / 534.41;
+  border-radius: 30px;
+  background: #fcf4eb;
+  object-fit: cover;
+}
+
+.dish-media {
+  position: relative;
+}
+
+.dish-slide-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 60px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff5900;
+  color: #fff;
+  transform: translateY(-50%);
+}
+
+.dish-slide-arrow::after {
+  width: 29%;
+  aspect-ratio: 1;
+  border: solid currentColor;
+  border-width: 0 4px 4px 0;
+  content: "";
+}
+
+.dish-slide-arrow--previous {
+  left: 14px;
+}
+
+.dish-slide-arrow--previous::after {
+  transform: translateX(12%) rotate(135deg);
+}
+
+.dish-slide-arrow--next {
+  right: 14px;
+}
+
+.dish-slide-arrow--next::after {
+  transform: translateX(-12%) rotate(-45deg);
+}
+
+.dish-slide-arrow:is(:hover, :focus-visible) {
+  background: #a63400;
+}
+
+@media (max-width: 650px), (max-height: 600px) {
+  .dish-slide-arrow {
+    width: 92px;
+  }
+}
+
+.dish-panel p {
+  margin-top: 50px;
+  font-size: 24px;
+  line-height: 1.6;
+  letter-spacing: -.02em;
+}
+
+.dish-panel p strong {
+  font-weight: 700;
+}
+
+/* 메뉴 이미지 슬라이드 end */
+
+/* 모달 반응형 start */
+@supports (zoom: calc(2px / 1px)) {
+  .dish-carousel {
+    zoom: min(
+      1,
+      calc((100vw - 2 * var(--dish-modal-gutter)) / var(--dish-panel-width)),
+      calc((100dvh - 2 * var(--dish-modal-gutter)) / var(--dish-panel-height))
+    );
+  }
+}
+
+@supports not (zoom: calc(2px / 1px)) {
+  @media (max-width: 802px), (max-height: 900px) {
+    .dish-carousel {
+      zoom: 80%;
+    }
+  }
+
+  @media (max-width: 650px), (max-height: 730px) {
+    .dish-carousel {
+      zoom: 62%;
+    }
+  }
+
+  @media (max-width: 510px), (max-height: 575px) {
+    .dish-carousel {
+      zoom: 45%;
+    }
+  }
+
+  @media (max-width: 380px), (max-height: 430px) {
+    .dish-carousel {
+      zoom: 40%;
+    }
+  }
+}
+
+.home-page .menu-card[id] {
+  scroll-margin-block: 24px;
+}
+
+.home-page:has(.dish-panel:target) > :is(.header, main, .footer) {
+  interactivity: inert;
+}
+
+/* 모달 반응형 end */
+
+/* 헤더 글꼴 start */
+.header .brand, .header > nav {
+  font-family: "Footer Baloo Da", sans-serif;
+  font-weight: 400;
+}
+
+/* 헤더 글꼴 end */
+
+/* 메인 페이지 글꼴 start */
+.home-page {
+  color: #000;
+  background: #fff;
+}
+
+.home-page .hero h1,
+.home-page .menu > h2,
+.home-page .cook h2 {
+  font-family: "Footer Baloo Da", sans-serif;
+  font-weight: 400;
+}
+
+.home-page .hero-intro, .home-page .cook p, .home-page .menu-card, .home-page .pill {
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+/* 메인 페이지 글꼴 end */
+
+/* 데스크톱 헤더 start */
+@media (min-width: 1000px) and (hover: hover) {
+  .header {
+    --header-unit: min(1px, calc(100vw / 1920));
+    height: calc(139 * var(--header-unit));
+    padding-block: 0;
+    padding-inline: calc(10 * var(--header-unit));
+  }
+
+  .header .brand {
+    font-size: calc(40 * var(--header-unit));
+    gap: calc(10 * var(--header-unit));
+  }
+
+  .header .brand img {
+    width: calc(68 * var(--header-unit));
+    height: calc(79 * var(--header-unit));
+  }
+
+  .header > nav {
+    gap: 0;
+    font-size: calc(32 * var(--header-unit));
+    line-height: calc(54 * var(--header-unit));
+  }
+
+  .header > nav > a {
+    padding-inline: calc(30 * var(--header-unit));
+  }
+
+  .header > nav > a:first-child {
+    border-color: #000;
+  }
+
+  .header .navigation-toggle {
+    margin-left: calc(92 * var(--header-unit));
+    font-size: calc(50 * var(--header-unit));
+  }
+}
+
+/* 데스크톱 헤더 end */
+
+/* 데스크톱 메인 페이지 start */
+@media (min-width: 1000px) and (hover: hover) {
+  .home-page {
+    --figma-unit: min(1px, calc(100vw / 1920));
+  }
+
+  .home-page .hero-content {
+    grid-template-columns: calc(972 / 1680 * 100%) calc(548 / 1680 * 100%);
+  }
+
+  .home-page .hero h1,
+  .home-page .menu > h2,
+  .home-page .cook h2 {
+    font-size: calc(64 * var(--figma-unit));
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+
+  .home-page .hero .hero-intro,
+  .home-page .cook p {
+    font-size: calc(24 * var(--figma-unit));
+    line-height: 1.6;
+    letter-spacing: -.02em;
+  }
+
+  .home-page .hero-links {
+    margin-top: calc(58.8 * var(--figma-unit));
+  }
+
+  .home-page .cook .pill {
+    position: relative;
+    justify-content: center;
+    height: calc(60 * var(--figma-unit));
+    padding-inline: calc(49 * var(--figma-unit));
+    font-size: calc(24 * var(--figma-unit));
+    line-height: 1;
+  }
+
+  .home-page .cook .pill span {
+    position: absolute;
+    right: calc(10 * var(--figma-unit));
+    width: calc(40 * var(--figma-unit));
+    height: calc(40 * var(--figma-unit));
+  }
+
+  .home-page .swipe {
+    height: calc(325 * var(--figma-unit));
+    margin-block: calc(104 * var(--figma-unit));
+  }
+
+  .home-page .swipe-group {
+    gap: calc(20 * var(--figma-unit));
+    padding-right: calc(20 * var(--figma-unit));
+  }
+
+  .home-page .swipe-group img {
+    width: calc(207 * var(--figma-unit));
+    height: calc(325 * var(--figma-unit));
+    border-radius: 0;
+  }
+
+  .home-page .menu > h2 {
+    margin-bottom: calc(60 * var(--figma-unit));
+  }
+
+  .home-page .menu-cards {
+    gap: calc(20 * var(--figma-unit));
+  }
+
+  .home-page .menu-card {
+    height: calc(592 * var(--figma-unit));
+    padding: calc(40 * var(--figma-unit)) calc(25 * var(--figma-unit));
+    border-radius: calc(30 * var(--figma-unit));
+    background: #fff;
+  }
+
+  .home-page .menu-number {
+    font-size: calc(24 * var(--figma-unit));
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+
+  .home-page .menu-compact {
+    bottom: calc(40 * var(--figma-unit));
+    font-size: calc(22 * var(--figma-unit));
+  }
+
+  .home-page .menu-detail {
+    inset: auto calc(25 * var(--figma-unit)) calc(40 * var(--figma-unit));
+  }
+
+  .home-page .menu-detail h3 {
+    font-size: calc(32 * var(--figma-unit));
+    line-height: 1;
+    margin-bottom: calc(15 * var(--figma-unit));
+  }
+
+  .home-page .menu-description {
+    font-size: calc(18 * var(--figma-unit));
+    line-height: calc(145 / 100);
+    max-width: 26em;
+  }
+
+  .home-page .menu-actions {
+    margin-top: calc(20 * var(--figma-unit));
+    gap: calc(15 * var(--figma-unit));
+  }
+
+  .home-page .menu-actions > * {
+    font-size: calc(16 * var(--figma-unit));
+    line-height: 1;
+  }
+
+  .home-page .cook {
+    height: calc(942 * var(--figma-unit));
+    padding: 0 calc(75 * var(--figma-unit)) calc(81 * var(--figma-unit));
+    border-radius: calc(30 * var(--figma-unit));
+  }
+
+  .home-page .cook-copy {
+    width: calc(579 * var(--figma-unit));
+  }
+
+  .home-page .cook h2 {
+    line-height: 1.2;
+  }
+
+  .home-page .cook p {
+    margin: calc(20 * var(--figma-unit)) 0 calc(80 * var(--figma-unit));
+  }
+
+  .home-page .cook .pill {
+    width: calc(320 * var(--figma-unit));
+    min-width: 0;
+  }
+
+  .home-page .footer {
+    height: calc(371 * var(--figma-unit));
+    margin: 0;
+    padding: calc(60 * var(--figma-unit)) 0 calc(50 * var(--figma-unit));
+    border-color: #898989;
+  }
+
+  .home-page .footer-content {
+    height: 100%;
+    font-size: calc(16 * var(--figma-unit));
+  }
+
+  .home-page .footer-about {
+    min-height: 100%;
+    max-width: calc(544 * var(--figma-unit));
+  }
+
+  .home-page .footer-about .brand {
+    min-height: 0;
+    font-size: calc(40 * var(--figma-unit));
+    gap: calc(10 * var(--figma-unit));
+  }
+
+  .home-page .footer-about .brand img {
+    width: calc(68 * var(--figma-unit));
+    height: calc(79 * var(--figma-unit));
+  }
+
+  .home-page .footer-about p {
+    margin-top: calc(10 * var(--figma-unit));
+  }
+
+  .home-page .footer-about small {
+    font-size: inherit;
+    line-height: calc(18 * var(--figma-unit));
+  }
+
+  .home-page .footer-columns h2 {
+    margin-bottom: calc(40 * var(--figma-unit));
+  }
+
+  .home-page .footer-columns nav, .home-page .footer-columns ul {
+    gap: calc(20 * var(--figma-unit));
+  }
+}
+
+/* 데스크톱 메인 페이지 end */
+
+/* 히어로 버튼 start */
+.home-page .hero-links {
+  --hero-button-unit: min(1px, calc(100vw / 1920));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(548 * var(--hero-button-unit));
+  max-width: 100%;
+  gap: calc(20 * var(--hero-button-unit));
+}
+
+.home-page .hero-links .pill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(40 * var(--hero-button-unit));
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  aspect-ratio: 264 / 60;
+  padding: 0 calc(10 * var(--hero-button-unit));
+  font-size: calc(24 * var(--hero-button-unit));
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.home-page .hero-links .pill span {
+  width: calc(40 * var(--hero-button-unit));
+  height: calc(40 * var(--hero-button-unit));
+  padding: 0;
+}
+
+@media (max-width: 800px), (hover: none) {
+  .home-page .hero-links {
+    --hero-button-unit: clamp(.65px, .12vw, 1px);
+  }
+
+  .home-page .hero-links .pill {
+    min-height: 44px;
+  }
+}
+
+/* 히어로 버튼 end */
+
+/* 스토리 배너와 버튼 start */
+.home-page .cook--story {
+  background-image: url("assets/home/banners/why.png");
+}
+
+@media (min-width: 1000px) and (hover: hover) {
+  .home-page .cook--story {
+    margin-block: calc(281 * var(--figma-unit));
+    padding-inline: calc(81 * var(--figma-unit));
+    padding-top: calc(471 * var(--figma-unit));
+    align-items: start;
+  }
+
+  .home-page .cook:not(.cook--story) {
+    margin-block: calc(281 * var(--figma-unit)) calc(156 * var(--figma-unit));
+  }
+}
+
+.home-page .cook--story .story-why-link {
+  --why-cta-unit: clamp(.75px, calc(100vw / 1920), 1px);
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) calc(40 * var(--why-cta-unit));
+  align-items: center;
+  gap: 0;
+  width: calc(320 * var(--why-cta-unit));
+  min-width: 0;
+  max-width: 100%;
+  height: calc(60 * var(--why-cta-unit));
+  padding: calc(10 * var(--why-cta-unit));
+  font-size: calc(24 * var(--why-cta-unit));
+  line-height: 1.6;
+  letter-spacing: -.02em;
+  text-align: center;
+  transition: color 300ms ease-out, background-color 300ms ease-out;
+}
+
+.home-page .cook--story .story-why-arrow {
+  position: relative;
+  right: auto;
+  width: calc(40 * var(--why-cta-unit));
+  height: calc(40 * var(--why-cta-unit));
+  background: url("assets/shared/navigation/why-arrow.svg") center / contain no-repeat;
+  transition: transform 300ms ease-out;
+}
+
+.story-why-arrow::after {
+  position: absolute;
+  inset: 0;
+  background: url("assets/shared/navigation/why-arrow-hover.svg") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  content: "";
+}
+
+.story-why-link:is(:hover, :focus-visible) .story-why-arrow::after {
+  opacity: 1;
+}
+
+@media (min-width: 1000px) and (hover: hover) {
+  .home-page .cook--story .story-why-link {
+    --why-cta-unit: var(--figma-unit);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .cook--story :is(.story-why-link, .story-why-arrow),
+  .story-why-arrow::after {
+    transition: none;
+  }
+}
+
+/* 스토리 배너와 버튼 end */
+
+/* 내비게이션 start */
+.site-drawer {
+  --drawer-unit: min(1px, calc(100vw / 1920));
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: calc(1347 / 1920 * 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(30 * var(--drawer-unit)) calc(118 * var(--drawer-unit));
+  overflow: auto;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Footer Baloo Da", sans-serif;
+}
+
+.site-drawer::backdrop {
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(10px);
+}
+
+/* 내비게이션 end */
+
+/* 내비게이션 애니메이션 start */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .site-drawer, .site-drawer::backdrop {
+      --drawer-slide-duration: 320ms;
+    }
+
+    .site-drawer {
+      transform: translateX(100%);
+      transition:
+        transform var(--drawer-slide-duration) cubic-bezier(.22, .75, .26, 1),
+        display var(--drawer-slide-duration) allow-discrete,
+        overlay var(--drawer-slide-duration) allow-discrete;
+    }
+
+    .site-drawer:popover-open {
+      transform: translateX(0);
+    }
+
+    .site-drawer::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--drawer-slide-duration) ease,
+        display var(--drawer-slide-duration) allow-discrete,
+        overlay var(--drawer-slide-duration) allow-discrete;
+    }
+
+    .site-drawer:popover-open::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      .site-drawer:popover-open {
+        transform: translateX(100%);
+      }
+
+      .site-drawer:popover-open::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+html:has(.site-drawer:popover-open) {
+  overflow: hidden;
+}
+
+/* 내비게이션 애니메이션 end */
+
+/* 내비게이션 헤더와 링크 start */
+.site-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(89 * var(--drawer-unit));
+}
+
+.site-drawer-heading .brand {
+  gap: calc(10 * var(--drawer-unit));
+  font-family: inherit;
+  font-weight: 400;
+  font-size: max(24px, calc(40 * var(--drawer-unit)));
+}
+
+.site-drawer-heading .brand img {
+  width: max(38px, calc(68 * var(--drawer-unit)));
+  height: max(44px, calc(79 * var(--drawer-unit)));
+}
+
+.site-drawer-close {
+  display: grid;
+  width: max(40px, calc(50 * var(--drawer-unit)));
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ff5900;
+  cursor: pointer;
+}
+
+.site-drawer-close img {
+  width: 60%;
+  height: auto;
+}
+
+.site-drawer-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54.5%;
+  gap: calc(89 * var(--drawer-unit));
+}
+
+.site-drawer-links {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: calc(40 * var(--drawer-unit));
+  font-weight: 400;
+}
+
+.site-drawer-links a {
+  display: flex;
+  align-items: end;
+  justify-self: start;
+  gap: calc(10 * var(--drawer-unit));
+  color: #fff;
+  white-space: nowrap;
+}
+
+.site-drawer-links a:is(:hover, :focus-visible) {
+  color: #ff5900;
+}
+
+.site-drawer-links span {
+  font-size: max(36px, calc(64 * var(--drawer-unit)));
+  line-height: calc(63 / 100);
+}
+
+.site-drawer-links small {
+  color: #aaa;
+  font-size: max(12px, calc(16 * var(--drawer-unit)));
+  line-height: 1;
+}
+
+/* 내비게이션 헤더와 링크 end */
+
+/* 내비게이션 미리보기 start */
+.site-drawer-preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 605 / 471;
+  border-radius: calc(30 * var(--drawer-unit));
+}
+
+.site-drawer-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-drawer-preview-cook {
+  opacity: 0;
+}
+
+.site-drawer-content:has(.site-drawer-cook:is(:hover, :focus-visible)) .site-drawer-preview-cook {
+  opacity: 1;
+}
+
+@media (max-width: 800px) {
+  .site-drawer {
+    width: min(100%, 480px);
+    padding: 24px;
+  }
+
+  .site-drawer-heading {
+    margin-bottom: 48px;
+  }
+
+  .site-drawer-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 38px;
+  }
+
+  .site-drawer-links {
+    gap: 24px;
+  }
+
+  .site-drawer-preview {
+    border-radius: 18px;
+  }
+}
+
+/* 내비게이션 미리보기 end */
+
+/* 페이지 공통 배치 start */
+.why-page, .recipe-page {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  min-height: 100%;
+  min-height: 100svh;
+}
+
+/* 페이지 공통 배치 end */
+
+/* 스토리 페이지 전체 start */
+.why-page {
+  --why-unit: min(1px, calc(100vw / 1920));
+  inset: 0;
+  height: 100%;
+  color: #000;
+}
+
+.why-main {
+  padding-block: calc(360 * var(--why-unit)) calc(178 * var(--why-unit));
+}
+
+.why-title, .why-scene-title {
+  font-family: "Footer Baloo Da", sans-serif;
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+
+.why-title {
+  margin-bottom: calc(60 * var(--why-unit));
+  font-size: max(34px, calc(96 * var(--why-unit)));
+  line-height: 1;
+}
+
+.why-banner {
+  width: 100%;
+  aspect-ratio: 1680 / 807;
+  object-fit: cover;
+  border-radius: calc(12 * var(--why-unit));
+}
+
+.why-story {
+  display: grid;
+  gap: calc(250 * var(--why-unit));
+  margin-top: calc(220 * var(--why-unit));
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+/* 스토리 페이지 전체 end */
+
+/* 스토리 페이지 배열 start */
+.why-scene {
+  display: grid;
+  grid-template-columns: calc(547 / 1680 * 100%) minmax(0, 1fr);
+  column-gap: calc(133 / 1680 * 100%);
+  align-items: start;
+}
+
+.why-number {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: max(44px, calc(93 * var(--why-unit)));
+  min-height: max(28px, calc(54 * var(--why-unit)));
+  border: 1px solid #5e2100;
+  border-radius: max(6px, calc(12 * var(--why-unit)));
+  background: #ff5900;
+  font-size: max(17px, calc(32 * var(--why-unit)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.why-scene-title {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  font-size: max(28px, calc(64 * var(--why-unit)));
+  line-height: 1.2;
+}
+
+.why-copy {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  gap: calc(20 * var(--why-unit));
+  padding-top: calc(6 * var(--why-unit));
+}
+
+.why-copy :is(h3, p) {
+  letter-spacing: -.01em;
+}
+
+.why-copy h3 {
+  font-size: max(21px, calc(32 * var(--why-unit)));
+  font-weight: 700;
+}
+
+.why-copy p {
+  font-size: max(15px, calc(20 * var(--why-unit)));
+}
+
+.why-images {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+  margin-top: calc(40 * var(--why-unit));
+}
+
+.why-scene:not(.why-scene-04, .why-scene-05) .why-number {
+  margin-bottom: calc(40 * var(--why-unit));
+}
+
+.why-scene-04 {
+  column-gap: calc(20 * var(--why-unit));
+}
+
+.why-scene:is(.why-scene-04, .why-scene-05) .why-number {
+  margin-bottom: calc(60 * var(--why-unit));
+}
+
+.why-scene:is(.why-scene-04, .why-scene-05) .why-scene-title {
+  grid-row: 2;
+}
+
+.why-scene:is(.why-scene-04, .why-scene-05) .why-copy {
+  padding-top: 0;
+}
+
+.why-scene:is(.why-scene-04, .why-scene-05) .why-images {
+  grid-column: 1 / -1;
+}
+
+.why-scene-04 .why-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(20 * var(--why-unit));
+}
+
+/* 스토리 페이지 배열 end */
+
+/* 스토리 페이지 이미지 start */
+.why-picture {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 1000 / 577;
+  border-radius: max(6px, calc(12 * var(--why-unit)));
+}
+
+.why-scene-04 .why-picture {
+  aspect-ratio: 547 / 577;
+}
+
+.why-scene-05 .why-picture {
+  aspect-ratio: 1680 / 781;
+}
+
+.why-picture-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  scroll-margin-block: 24px;
+}
+
+.why-picture-link:focus-visible {
+  outline-offset: -4px;
+}
+
+.why-picture-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.why-picture-hover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0009;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.why-picture-hover span {
+  border: 2px solid #fff;
+  border-radius: calc(60 * var(--why-unit));
+  padding: calc(20 * var(--why-unit)) calc(40 * var(--why-unit));
+  font-size: max(16px, calc(64 * var(--why-unit)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.02em;
+  transition: background-color 300ms ease-out, border-color 300ms ease-out, color 300ms ease-out;
+}
+
+@media (hover: hover) {
+  .why-picture-link:hover .why-picture-hover {
+    opacity: 1;
+  }
+
+  .why-picture-hover span:hover {
+    border-color: #ff5900;
+    background: #ff5900;
+    color: #000;
+  }
+}
+
+.why-picture-link:focus-visible .why-picture-hover {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .why-picture-hover {
+    align-items: end;
+    justify-items: end;
+    padding: 10px;
+    background: none;
+    opacity: 1;
+  }
+
+  .why-picture-hover span {
+    padding: .4em .75em;
+    border-width: 1px;
+    background: #0009;
+    font-size: clamp(13px, 2.2vw, 24px);
+  }
+}
+
+/* 스토리 페이지 이미지 end */
+
+/* 스토리 페이지 이미지 모달 start */
+.why-image-modal {
+  --why-modal-gutter: clamp(12px, 3vw, 32px);
+  --why-panel-padding: clamp(12px, 2vw, 24px);
+  --why-panel-gap: clamp(8px, 1vw, 16px);
+  --why-close-size: clamp(44px, 4vw, 59px);
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  place-items: center;
+  padding: var(--why-modal-gutter);
+}
+
+.why-image-modal:target {
+  display: grid;
+}
+
+html:has(.why-image-modal:target) {
+  overflow: hidden;
+}
+
+.why-page:has(.why-image-modal:target) > :is(.header, .why-main, .footer) {
+  interactivity: inert;
+}
+
+.why-image-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
+  backdrop-filter: blur(20px);
+}
+
+.why-image-panel {
+  --why-panel-radius: clamp(16px, 3vw, 30px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--why-panel-gap);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--why-panel-padding);
+  border-radius: var(--why-panel-radius);
+  background: #fff;
+}
+
+.why-image-close {
+  display: grid;
+  width: var(--why-close-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff5900;
+}
+
+.why-image-full {
+  width: auto;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--why-modal-gutter) - 2 * var(--why-panel-padding) - var(--why-close-size) - var(--why-panel-gap));
+  border-radius: var(--why-panel-radius);
+  object-fit: contain;
+}
+
+/* 스토리 페이지 이미지 모달 end */
+
+/* 스토리 푸터와 반응형 start */
+.why-page .footer {
+  margin-bottom: 0;
+  padding-block: clamp(32px, calc(60 * 100vw / 1920), 60px) clamp(28px, calc(50 * 100vw / 1920), 50px);
+  border-top-color: #898989;
+  border-bottom: 0;
+}
+
+.why-page .footer-about {
+  min-height: 260px;
+}
+
+.why-page .footer-about .brand {
+  gap: 10px;
+}
+
+.why-page .footer-about .brand img {
+  width: 68px;
+  height: 79px;
+}
+
+.why-page .footer-about p {
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .why-main {
+    padding-block: 120px 64px;
+  }
+
+  .why-title {
+    margin-bottom: 22px;
+  }
+
+  .why-story {
+    gap: 64px;
+    margin-top: 55px;
+  }
+
+  .why-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .why-page .why-scene .why-number {
+    margin-bottom: 0;
+  }
+
+  .why-scene :is(.why-scene-title, .why-copy, .why-images) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .why-scene-title br {
+    display: none;
+  }
+
+  .why-copy {
+    gap: 8px;
+    padding-top: 0;
+  }
+
+  .why-images {
+    margin-top: 6px;
+  }
+
+  .why-page .footer-about {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-picture-hover, .why-picture-hover span {
+    transition: none;
+  }
+}
+
+/* 스토리 푸터와 반응형 end */
+
+/* 레시피 페이지 start */
+.recipe-page {
+  --ingredient-idle: #fbd0bc;
+  --ingredient-active: #ff834a;
+  background: #fcf4eb;
+  color: #000;
+  font-family: "Footer Pretendard", Pretendard, sans-serif;
+}
+
+.recipe-main {
+  width: 100%;
+  height: 100svh;
+  min-height: 520px;
+  container-type: size;
+}
+
+.recipe-layout {
+  --recipe-width-unit: calc(100cqw / 1920);
+  --recipe-height-unit: calc(100cqh / 1080);
+  --recipe-unit: var(--recipe-width-unit);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 레시피 페이지 end */
+
+/* 조리 조작부 start */
+.recipe-controls {
+  position: absolute;
+  z-index: 1;
+  --recipe-unit: min(var(--recipe-width-unit), var(--recipe-height-unit));
+  top: calc(181 / 1080 * 100%);
+  left: calc(120 / 1920 * 100%);
+  display: grid;
+  justify-items: start;
+  gap: calc(80 * var(--recipe-unit));
+}
+
+.recipe-options {
+  display: grid;
+  justify-items: start;
+  gap: calc(30 * var(--recipe-unit));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.recipe-option, .recipe-start {
+  position: relative;
+  cursor: pointer;
+}
+
+.recipe-option input, .recipe-start input, .recipe-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.recipe-pill, .recipe-start span, .recipe-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: background-color 180ms ease;
+}
+
+.recipe-pill {
+  gap: calc(20 * var(--recipe-unit));
+  height: calc(70 * var(--recipe-unit));
+  padding: calc(17 * var(--recipe-unit)) calc(30 * var(--recipe-unit));
+  font-size: calc(24 * var(--recipe-unit));
+  white-space: nowrap;
+  background: var(--ingredient-idle);
+}
+
+.recipe-pill img {
+  flex: none;
+  width: calc(45 * var(--recipe-unit));
+  height: calc(36 * var(--recipe-unit));
+  object-fit: contain;
+}
+
+.recipe-start span, .recipe-retry {
+  width: calc(207 * var(--recipe-unit));
+  height: calc(62 * var(--recipe-unit));
+  font-size: calc(30 * var(--recipe-unit));
+  background: var(--ingredient-active);
+}
+
+@media (hover: hover) {
+  .recipe-layout:has(.recipe-guide-target:target):not(:has(#recipe-start:checked)) .recipe-option:hover .recipe-pill {
+    background: var(--ingredient-active);
+  }
+
+  .recipe-start:hover span {
+    background: #ff712e;
+  }
+}
+
+.recipe-layout:has(.recipe-guide-target:target) .recipe-option input:checked + .recipe-pill {
+  background: var(--ingredient-active);
+}
+
+.recipe-retry {
+  display: none;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-start {
+  display: none;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-retry--same {
+  display: var(--recipe-hint-display, flex);
+  background: #ff5900;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-retry--list {
+  display: var(--recipe-success-retry, none);
+  background: #ff5900;
+}
+
+.recipe-option input:focus-visible + .recipe-pill,
+.recipe-start input:focus-visible ~ span {
+  outline: 3px solid #862f1c;
+  outline-offset: 4px;
+}
+
+/* 조리 조작부 end */
+
+/* 조리대와 재료 start */
+.recipe-stage {
+  --recipe-food-bottom: calc(380 / 1080 * 100%);
+  position: absolute;
+  inset: 0;
+}
+
+.recipe-counter {
+  position: absolute;
+  left: calc(220 / 1920 * 100%);
+  top: calc(140 / 1080 * 100%);
+  width: calc(1580 / 1920 * 100%);
+  height: calc(907 / 1080 * 100%);
+  object-fit: contain;
+}
+
+.recipe-counter--complete, .recipe-counter--incomplete {
+  clip-path: polygon(29.4% 31%, 44% 31%, 44% 41%, 43% 42.5%, 43% 50%,
+    31% 50%, 31% 42.5%, 29.4% 41%);
+  pointer-events: none;
+}
+
+.recipe-counter--complete {
+  display: var(--recipe-face-complete, none);
+}
+
+.recipe-counter--incomplete {
+  display: var(--recipe-face-incomplete, none);
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) {
+  --recipe-face-incomplete: block;
+}
+
+.recipe-tray {
+  position: absolute;
+  left: calc(1087 * var(--recipe-unit));
+  bottom: var(--recipe-food-bottom);
+  width: calc(500 * var(--recipe-unit));
+  display: var(--recipe-tray-display, flex);
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.recipe-ingredient {
+  display: none;
+  width: calc(120 * var(--recipe-unit));
+  height: auto;
+}
+
+.recipe-layout:has(#ingredient-rice:checked) .recipe-ingredient--rice,
+.recipe-layout:has(#ingredient-noodles:checked) .recipe-ingredient--noodles,
+.recipe-layout:has(#ingredient-salmon:checked) .recipe-ingredient--salmon,
+.recipe-layout:has(#ingredient-vegetables:checked) .recipe-ingredient--vegetables,
+.recipe-layout:has(#ingredient-wasabi:checked) .recipe-ingredient--wasabi,
+.recipe-layout:has(#ingredient-lemon-sauce:checked) .recipe-ingredient--lemon-sauce,
+.recipe-layout:has(#ingredient-cream-sauce:checked) .recipe-ingredient--cream-sauce {
+  display: block;
+}
+
+/* 조리대와 재료 end */
+
+/* 조리 결과와 애니메이션 start */
+.recipe-speech {
+  position: absolute;
+  z-index: 1;
+  top: calc(385 / 1080 * 100%);
+  left: calc(1095 * var(--recipe-unit));
+  width: max-content;
+  max-width: 34%;
+  margin: 0;
+  padding: calc(19 * var(--recipe-unit)) calc(26 * var(--recipe-unit));
+  border: max(1px, calc(3 * var(--recipe-unit))) solid #34291f;
+  border-radius: calc(24 * var(--recipe-unit));
+  background: #fffdf8;
+  color: #34291f;
+  font-size: clamp(11px, calc(24 * var(--recipe-unit)), 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.recipe-speech::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: max(6px, calc(16 * var(--recipe-unit)));
+  aspect-ratio: 1;
+  border: inherit;
+  border-top: 0;
+  border-right: 0;
+  background: inherit;
+  transform: translate(-58%, -50%) rotate(45deg);
+  content: "";
+}
+
+.recipe-status {
+  display: none;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked):not(:has([name="ingredient"]:checked)) .recipe-status--empty {
+  display: block;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked):has([name="ingredient"]:checked) {
+  --recipe-tray-display: none;
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked):has([name="ingredient"]:checked) .recipe-status--invalid {
+  display: var(--recipe-hint-display, block);
+}
+
+.recipe-result {
+  margin: 0;
+}
+
+.recipe-result img {
+  position: absolute;
+  left: calc(1337 * var(--recipe-unit));
+  bottom: var(--recipe-food-bottom);
+  width: calc(306 * var(--recipe-unit));
+  height: auto;
+  border-radius: calc(20 * var(--recipe-unit));
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recipe-status--invalid > img {
+    animation: recipe-failed-toss 720ms both;
+  }
+
+  @keyframes recipe-failed-toss {
+    0% {
+      opacity: 0;
+      transform: translate(calc(-50% - 425 * var(--recipe-unit)), calc(-95 * var(--recipe-unit))) rotate(-24deg) scale(25%);
+      animation-timing-function: ease-out;
+    }
+    18% {
+      opacity: 1;
+    }
+    48% {
+      transform: translate(calc(-50% - 185 * var(--recipe-unit)), calc(-175 * var(--recipe-unit))) rotate(19deg) scale(76%);
+      animation-timing-function: ease-in;
+    }
+    78% {
+      transform: translateX(-50%) rotate(-5deg) scale(107%, 91%);
+      animation-timing-function: ease-out;
+    }
+    90% {
+      transform: translate(-50%, calc(-13 * var(--recipe-unit))) rotate(3deg) scale(99%, 102%);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+  }
+
+  .recipe-result:not(.recipe-status) > img {
+    animation: recipe-dish-reveal 500ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  }
+
+  .recipe-result:not(.recipe-status)::before,
+  .recipe-result:not(.recipe-status)::after {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(475 / 1080 * 100%);
+    color: #ec9e48;
+    font-size: calc(50 * var(--recipe-unit));
+    line-height: 1;
+    pointer-events: none;
+    content: "✦";
+    animation: recipe-dish-sparkle 650ms 120ms both;
+  }
+
+  .recipe-result:not(.recipe-status)::before {
+    left: calc(1150 * var(--recipe-unit));
+  }
+
+  .recipe-result:not(.recipe-status)::after {
+    left: calc(1480 * var(--recipe-unit));
+    bottom: calc(515 / 1080 * 100%);
+    font-size: calc(37 * var(--recipe-unit));
+    animation-delay: 220ms;
+  }
+
+  @keyframes recipe-dish-reveal {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, calc(32 * var(--recipe-unit))) scale(84%);
+    }
+    70% {
+      opacity: 1;
+      transform: translate(-50%, calc(-9 * var(--recipe-unit))) scale(104.5%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes recipe-dish-sparkle {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(35%);
+    }
+    32% {
+      opacity: 1;
+      transform: translateY(calc(-12 * var(--recipe-unit))) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(calc(-35 * var(--recipe-unit))) scale(60%);
+    }
+  }
+}
+
+/* 조리 결과와 애니메이션 end */
+
+/* 레시피 판정과 결과 start */
+.recipe-layout:has(#recipe-start:checked):has(#ingredient-salmon:checked):is(
+
+  /* 연어초밥 start */
+  :has(#guide-sushi:target):has(#ingredient-rice:checked):has(#ingredient-wasabi:checked):not(:has([name="ingredient"]:checked:not(#ingredient-rice, #ingredient-salmon, #ingredient-wasabi))),
+  /* 연어초밥 end */
+
+  /* 연어덮밥 start */
+  :has(#guide-rice-bowl:target):has(#ingredient-rice:checked):has(#ingredient-vegetables:checked):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-rice, #ingredient-vegetables, #ingredient-lemon-sauce))),
+  /* 연어덮밥 end */
+
+  /* 연어스테이크 start */
+  :has(#guide-steak:target):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-lemon-sauce))),
+  /* 연어스테이크 end */
+
+  /* 연어파스타 start */
+  :has(#guide-pasta:target):has(#ingredient-noodles:checked):has(#ingredient-cream-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-noodles, #ingredient-cream-sauce))),
+  /* 연어파스타 end */
+
+  /* 연어샐러드 start */
+  :has(#guide-salad:target):has(#ingredient-vegetables:checked):has(#ingredient-lemon-sauce:checked):not(:has([name="ingredient"]:checked:not(#ingredient-salmon, #ingredient-vegetables, #ingredient-lemon-sauce)))
+  /* 연어샐러드 end */
+
+) {
+  --recipe-result-display: block;
+  --recipe-face-complete: block;
+  --recipe-face-incomplete: none;
+  --recipe-hint-display: none;
+  --recipe-success-retry: flex;
+}
+
+.recipe-result--sushi,
+.recipe-result--rice-bowl,
+.recipe-result--steak,
+.recipe-result--pasta,
+.recipe-result--salad {
+  display: none;
+}
+
+.recipe-layout:has(#guide-sushi:target) .recipe-result--sushi,
+.recipe-layout:has(#guide-rice-bowl:target) .recipe-result--rice-bowl,
+.recipe-layout:has(#guide-steak:target) .recipe-result--steak,
+.recipe-layout:has(#guide-pasta:target) .recipe-result--pasta,
+.recipe-layout:has(#guide-salad:target) .recipe-result--salad {
+  display: var(--recipe-result-display, none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recipe-pill, .recipe-start span, .recipe-retry {
+    transition: none;
+  }
+}
+
+/* 레시피 판정과 결과 end */
+
+/* 레시피 카드 start */
+.recipe-guides, .recipe-guide-detail {
+  position: absolute;
+  z-index: 2;
+  --recipe-unit: min(var(--recipe-width-unit), var(--recipe-height-unit));
+  top: calc(159 / 1080 * 100%);
+  left: calc(1140 / 1920 * 100%);
+  width: calc(547 / 1920 * 100%);
+}
+
+.recipe-guides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(30 * var(--recipe-unit)) calc(25 * var(--recipe-unit));
+}
+
+.recipe-guide-item {
+  display: grid;
+  gap: calc(10 * var(--recipe-unit));
+}
+
+.recipe-guide-picture {
+  position: relative;
+  overflow: hidden;
+  height: calc(121 * var(--recipe-unit));
+  padding: calc(10 * var(--recipe-unit)) 0;
+  border: 1px solid #898989;
+  border-radius: calc(30 * var(--recipe-unit));
+  font-size: max(10px, calc(14 * var(--recipe-unit)));
+  font-weight: 700;
+  text-align: center;
+}
+
+.recipe-guide-picture img {
+  position: absolute;
+  top: 6.62%;
+  left: 0;
+  width: 100%;
+  height: 106.56%;
+}
+
+.recipe-guide-picture span, .recipe-guide-picture h2 {
+  position: relative;
+}
+
+.recipe-guide-open {
+  display: grid;
+  place-items: center;
+  border-radius: calc(30 * var(--recipe-unit));
+  font-weight: 700;
+  padding: calc(10 * var(--recipe-unit));
+  background: var(--ingredient-active);
+  font-size: max(11px, calc(16 * var(--recipe-unit)));
+  line-height: 1.2;
+}
+
+.recipe-guide-open:is(:hover, :focus-visible) {
+  background: #ff5900;
+}
+
+/* 레시피 카드 end */
+
+/* 레시피 상세와 재료 힌트 start */
+.recipe-guide-target {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+}
+
+.recipe-guide-detail {
+  display: none;
+  top: calc(155 / 1080 * 100%);
+}
+
+.recipe-layout:has(#guide-steak:target) .recipe-guide-detail--steak,
+.recipe-layout:has(#guide-salad:target) .recipe-guide-detail--salad,
+.recipe-layout:has(#guide-sushi:target) .recipe-guide-detail--sushi,
+.recipe-layout:has(#guide-pasta:target) .recipe-guide-detail--pasta,
+.recipe-layout:has(#guide-rice-bowl:target) .recipe-guide-detail--rice-bowl {
+  display: block;
+}
+
+.recipe-layout:has(.recipe-guide-target:target) .recipe-guides {
+  display: none;
+}
+
+.recipe-guide-detail .recipe-guide-picture {
+  height: calc(293 * var(--recipe-unit));
+}
+
+.recipe-guide-detail .recipe-guide-picture img {
+  top: -8.89%;
+  height: 129.87%;
+}
+
+.recipe-guide-detail h2 {
+  font: 700 max(14px, calc(24 * var(--recipe-unit))) / 1.6 "Footer Pretendard", sans-serif;
+  letter-spacing: 0;
+}
+
+.recipe-guide-back {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  font: 700 max(20px, calc(28 * var(--recipe-unit))) / 1 "Footer Pretendard", sans-serif;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.recipe-guide-ingredients {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: calc(20 * var(--recipe-unit));
+  margin: calc(20 * var(--recipe-unit)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipe-guide-ingredients li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(30 * var(--recipe-unit));
+  min-height: calc(70 * var(--recipe-unit));
+  padding-inline: calc(6 * var(--recipe-unit));
+  background: var(--ingredient-idle);
+}
+
+.recipe-guide-ingredients img {
+  width: max(24px, calc(45 * var(--recipe-unit)));
+  height: max(20px, calc(40 * var(--recipe-unit)));
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-guide-detail {
+  display: none;
+}
+
+/* 레시피 상세와 재료 힌트 end */
+
+/* 레시피 선택 상태 start */
+.recipe-select-prompt {
+  display: none;
+  max-width: max(140px, calc(207 * var(--recipe-unit)));
+  font: 700 max(13px, calc(20 * var(--recipe-unit))) / calc(145 / 100) "Footer Pretendard", sans-serif;
+  word-break: keep-all;
+}
+
+.recipe-layout:not(:has(.recipe-guide-target:target)) .recipe-options,
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-options {
+  opacity: 50%;
+  pointer-events: none;
+  interactivity: inert;
+}
+
+.recipe-layout:not(:has(.recipe-guide-target:target)) .recipe-options input,
+.recipe-layout:has(.recipe-guide-target:target):has(#recipe-start:checked) .recipe-options input {
+  visibility: hidden;
+}
+
+.recipe-layout:not(:has(.recipe-guide-target:target)) :is(.recipe-start, .recipe-retry, .recipe-tray, .recipe-outcome) {
+  display: none;
+}
+
+.recipe-layout:not(:has(.recipe-guide-target:target)) .recipe-select-prompt {
+  display: block;
+}
+
+/* 레시피 선택 상태 end */
+
+/* 레시피 반응형 start */
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .recipe-main {
+    height: auto;
+    min-height: 100svh;
+    margin-top: 0;
+    container-type: inline-size;
+  }
+
+  .recipe-layout {
+    --recipe-height-unit: var(--recipe-width-unit);
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 80px 0 24px;
+  }
+
+  .recipe-controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 87.5%;
+    margin-inline: auto;
+    justify-items: stretch;
+    gap: 12px;
+  }
+
+  .recipe-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .recipe-pill {
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .recipe-pill img {
+    width: 23px;
+    height: 20px;
+  }
+
+  .recipe-start span, .recipe-retry {
+    width: 100%;
+    min-height: 42px;
+    font-size: 17px;
+  }
+
+  .recipe-stage {
+    position: relative;
+    inset: auto;
+    flex: 1 0 auto;
+    min-height: clamp(220px, 60cqw, 560px);
+  }
+
+  .recipe-counter {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .recipe-tray {
+    left: 56%;
+    bottom: 31%;
+    width: 35%;
+  }
+
+  .recipe-ingredient {
+    width: 25%;
+  }
+
+  .recipe-result img {
+    left: 73%;
+    bottom: 29%;
+    width: 26%;
+  }
+
+  .recipe-speech {
+    top: 18%;
+    left: 58%;
+    font-size: max(12px, calc(24 * var(--recipe-unit)));
+  }
+
+  .recipe-guides, .recipe-guide-detail {
+    position: relative;
+    inset: auto;
+    width: 87.5%;
+    margin: 12px auto 0;
+  }
+
+  .recipe-guides {
+    gap: 12px;
+  }
+
+  .recipe-guide-item {
+    gap: 6px;
+  }
+
+  .recipe-guide-picture {
+    height: auto;
+    aspect-ratio: 166 / 121;
+    padding: 6px 0;
+    border-radius: 12px;
+  }
+
+  .recipe-guide-detail .recipe-guide-picture {
+    height: auto;
+    aspect-ratio: 547 / 293;
+  }
+
+  .recipe-guide-open {
+    padding: 8px 4px;
+  }
+
+  .recipe-guide-ingredients li {
+    min-height: 32px;
+  }
+
+  .recipe-select-prompt {
+    max-width: none;
+    text-align: center;
+  }
+}
+
+/* 레시피 반응형 end */
