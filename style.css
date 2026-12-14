@@ -1498,18 +1498,6 @@ html:has(.site-drawer:popover-open) {
   line-height: 1;
 }
 
-.why-banner-link {
-  position: relative;
-  overflow: hidden;
-  border-radius: calc(12 * var(--why-unit));
-}
-
-@media (hover: hover) {
-  .why-banner-link .why-picture-hover {
-    background: rgb(0 0 0 / 35%);
-  }
-}
-
 .why-banner {
   width: 100%;
   aspect-ratio: 1680 / 807;
