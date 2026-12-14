@@ -1950,13 +1950,14 @@ html:has(.why-image-modal:target) {
   left: 55%;
   display: flex;
   gap: 4px;
-  color: #ae431f;
+  color: #923517;
+  filter: drop-shadow(0 0 3px #fff2b4);
 }
 
 .why-story-sizzle::before, .why-story-sizzle::after {
-  width: clamp(6px, 1.1vw, 15px);
+  width: clamp(12px, 2.3vw, 34px);
   aspect-ratio: 1;
-  border-top: 2px solid currentColor;
+  border-top: 4px solid currentColor;
   border-radius: 50%;
   transform: rotate(-35deg);
   content: "";
@@ -1975,7 +1976,7 @@ html:has(.why-image-modal:target) {
 .why-story-sparkle {
   color: #ffdd65;
   text-shadow: 0 1px 3px #78341e, 0 0 12px #ff941f;
-  font-size: clamp(20px, 4vw, 60px);
+  font-size: clamp(27px, 5.3vw, 76px);
   line-height: 1;
 }
 
@@ -1991,15 +1992,15 @@ html:has(.why-image-modal:target) {
   }
 
   .why-image-modal:target .why-story-smoke {
-    animation: why-story-smoke-rise 1300ms ease-out 160ms both;
+    animation: why-story-smoke-rise 1850ms ease-in-out 120ms both;
   }
 
   .why-image-modal:target .why-story-sizzle {
-    animation: why-story-accent-rise 620ms ease-out 240ms both;
+    animation: why-story-accent-rise 1050ms ease-out 180ms both;
   }
 
   .why-image-modal:target .why-story-sparkle {
-    animation: why-story-accent-rise 950ms ease-out var(--why-star-delay) both;
+    animation: why-story-accent-rise 1450ms ease-out var(--why-star-delay) both;
   }
 
   @keyframes why-story-smoke-rise {
@@ -2013,7 +2014,7 @@ html:has(.why-image-modal:target) {
     }
 
     58% {
-      opacity: 78%;
+      opacity: 96%;
     }
 
     100% {
@@ -2028,8 +2029,9 @@ html:has(.why-image-modal:target) {
       transform: scale(72%);
     }
 
-    28% {
+    25%, 56% {
       opacity: 1;
+      transform: translateY(-20%) scale(120%);
     }
 
     100% {
@@ -2038,6 +2040,78 @@ html:has(.why-image-modal:target) {
     }
   }
 }
+
+/* 장면별 강조 start */
+@media (prefers-reduced-motion: no-preference) {
+  :is(#why-image-01, #why-image-02, #why-image-04-a, #why-image-04-c):target .why-story-frame::after {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    content: "";
+  }
+
+  #why-image-01:target .why-story-frame::after {
+    left: 39%;
+    top: 27%;
+    width: 26%;
+    height: 46%;
+    background:
+      radial-gradient(ellipse at 63% 75%, #57504d 12%, transparent 51%),
+      radial-gradient(ellipse at 40% 50%, #716865 14%, transparent 56%),
+      radial-gradient(ellipse at 57% 29%, #91817a 12%, transparent 52%);
+    mask-image: radial-gradient(ellipse, #000 43%, transparent 74%);
+    animation: why-story-ash-rise 1550ms ease-out 140ms both;
+  }
+
+  #why-image-02:target .why-story-frame::after {
+    left: 22%;
+    top: 16%;
+    width: 61%;
+    height: 64%;
+    background: radial-gradient(ellipse, rgb(255 247 198 / 98%) 12%, rgb(255 163 65 / 77%) 41%, transparent 70%);
+    animation: why-story-pan-glow 1400ms ease-in-out 180ms both;
+  }
+
+  #why-image-04-a:target .why-story-frame::after {
+    left: 46%;
+    top: 58%;
+    width: 9%;
+    height: 13%;
+    background: repeating-linear-gradient(112deg, transparent 0 22%, #fff4d7 25% 31%, transparent 35% 47%);
+    mask-image: radial-gradient(ellipse, #000 7%, transparent 68%);
+    animation: why-story-knife-glint 560ms ease-out 220ms both;
+  }
+
+  #why-image-04-c:target .why-story-frame::after {
+    left: 55%;
+    top: 64%;
+    color: #ffec95;
+    font-size: clamp(26px, 4.5vw, 60px);
+    line-height: 1;
+    text-shadow: 0 0 7px #c9581b;
+    content: "✦";
+    animation: why-story-accent-rise 1250ms ease-out 240ms both;
+  }
+
+  @keyframes why-story-ash-rise {
+    0% { opacity: 0; transform: translate(4%, 26%) scale(65%); }
+    28%, 55% { opacity: 94%; }
+    100% { opacity: 0; transform: translate(-16%, -52%) scale(136%); }
+  }
+
+  @keyframes why-story-pan-glow {
+    0%, 100% { opacity: 0; }
+    29%, 62% { opacity: 1; }
+  }
+
+  @keyframes why-story-knife-glint {
+    0% { opacity: 0; transform: translateX(-30%); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(35%); }
+  }
+}
+
+/* 장면별 강조 end */
 
 /* 장면 효과 end */
 
